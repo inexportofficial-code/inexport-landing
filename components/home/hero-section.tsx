@@ -59,7 +59,7 @@ const stats = [
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/30 pt-8 pb-16 sm:pt-12 sm:pb-24">
+    <section className="inexport-hero relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/30 pt-8 pb-16 sm:pt-12 sm:pb-24">
       {/* Premium Background */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-[-120px] h-[620px] w-[620px] -translate-x-1/2 rounded-full bg-[#BC1824]/10 blur-3xl" />
@@ -171,82 +171,79 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Dashboard Mockup Area */}
-        <div className="relative mx-auto mt-16 max-w-6xl">
-          {/* Outer glow */}
-          <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-r from-[#BC1824]/15 via-[#FFA628]/15 to-[#BC1824]/10 blur-3xl" />
+       {/* Dashboard Mockup Area */}
+<div className="relative mx-auto mt-16 max-w-6xl">
+  {/* Outer glow */}
+  <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-r from-[#BC1824]/15 via-[#FFA628]/15 to-[#BC1824]/10 blur-3xl dark:from-[#BC1824]/18 dark:via-[#FFA628]/10 dark:to-[#BC1824]/10" />
 
-          {/* Floating badge left */}
-          <div className="absolute -left-4 top-16 z-20 hidden max-w-[240px] rounded-2xl border bg-background/90 p-4 shadow-xl backdrop-blur-xl lg:block">
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#BC1824]/10 text-[#BC1824]">
-                <Globe2 className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-foreground">
-                  Global Buyer Access
-                </p>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  Connect Indonesian products with international market demand.
-                </p>
-              </div>
-            </div>
-          </div>
+  {/* Floating badge left */}
+  <div className="absolute -left-4 top-16 z-20 hidden max-w-[240px] rounded-2xl border bg-background/90 p-4 shadow-xl backdrop-blur-xl lg:block dark:border-white/10 dark:bg-[#18181B]/95 dark:shadow-2xl dark:shadow-black/50">
+    <div className="flex items-start gap-3">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#BC1824]/10 text-[#BC1824] dark:bg-[#BC1824]/15 dark:text-[#FF4B55]">
+        <Globe2 className="h-5 w-5" />
+      </div>
+      <div>
+        <p className="text-sm font-semibold text-foreground dark:text-white">
+          Global Buyer Access
+        </p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground dark:text-white/60">
+          Connect Indonesian products with international market demand.
+        </p>
+      </div>
+    </div>
+  </div>
 
-          {/* Floating badge right */}
-          <div className="absolute -right-4 top-28 z-20 hidden max-w-[250px] rounded-2xl border bg-foreground p-4 text-background shadow-xl lg:block">
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-background/10 ring-1 ring-background/15">
-                <TrendingUp className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold">
-                  Export Growth Dashboard
-                </p>
-                <p className="mt-1 text-xs leading-5 text-background/60">
-                  Monitor readiness, insights, documents, and buyer matches.
-                </p>
-              </div>
-            </div>
-          </div>
+  {/* Floating badge right */}
+  <div className="absolute -right-4 top-28 z-20 hidden max-w-[250px] rounded-2xl border bg-background p-4 text-foreground shadow-xl lg:block dark:border-black/10 dark:bg-[#F8F7F4] dark:text-[#2F2F35] dark:shadow-2xl dark:shadow-black/45">
+    <div className="flex items-start gap-3">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground ring-1 ring-border dark:bg-[#ECE9E4] dark:text-[#2F2F35] dark:ring-black/10">
+        <TrendingUp className="h-5 w-5" />
+      </div>
+      <div>
+        <p className="text-sm font-semibold dark:text-[#2F2F35]">
+          Export Growth Dashboard
+        </p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground dark:text-[#6F7280]">
+          Monitor readiness, insights, documents, and buyer matches.
+        </p>
+      </div>
+    </div>
+  </div>
 
-          {/* Floating bottom pill */}
-          <div className="absolute -bottom-5 left-1/2 z-20 hidden -translate-x-1/2 rounded-full border bg-background/90 px-5 py-3 text-sm font-semibold text-foreground shadow-xl backdrop-blur-xl md:flex md:items-center md:gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#BC1824]/10 text-[#BC1824]">
-              <ShieldCheck className="h-4 w-4" />
-            </span>
-            Secure digital export platform for Indonesian businesses
-          </div>
+  {/* Floating bottom pill */}
+  <div className="absolute -bottom-5 left-1/2 z-20 hidden -translate-x-1/2 rounded-full border bg-background/90 px-5 py-3 text-sm font-semibold text-foreground shadow-xl backdrop-blur-xl md:flex md:items-center md:gap-3 dark:border-white/10 dark:bg-[#18181B]/95 dark:text-white dark:shadow-black/50">
+    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#BC1824]/10 text-[#BC1824] dark:bg-[#BC1824]/15 dark:text-[#FF4B55]">
+      <ShieldCheck className="h-4 w-4" />
+    </span>
+    Secure digital export platform for Indonesian businesses
+  </div>
 
-          {/* Main Dashboard Frame */}
-          <div className="relative overflow-hidden rounded-[2.25rem] border bg-background/80 p-3 shadow-2xl shadow-black/10 backdrop-blur-xl sm:p-4">
-            {/* Top browser bar */}
-            <div className="mb-3 flex items-center justify-between rounded-2xl border bg-muted/40 px-4 py-3">
-              <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-[#E86C6C]" />
-                <span className="h-3 w-3 rounded-full bg-[#FFA628]" />
-                <span className="h-3 w-3 rounded-full bg-emerald-400" />
-              </div>
+  {/* Main Dashboard Frame */}
+  <div className="hero-dashboard-shell relative overflow-hidden rounded-[2.25rem] border bg-background/80 p-3 shadow-2xl shadow-black/10 backdrop-blur-xl sm:p-4 dark:border-white/10 dark:bg-white/[0.045] dark:shadow-black/60">
+    {/* Top browser bar */}
+    <div className="mb-3 flex items-center justify-between rounded-2xl border bg-muted/40 px-4 py-3 dark:border-white/10 dark:bg-white/[0.045]">
+      <div className="flex items-center gap-2">
+        <span className="h-3 w-3 rounded-full bg-[#E86C6C]" />
+        <span className="h-3 w-3 rounded-full bg-[#FFA628]" />
+        <span className="h-3 w-3 rounded-full bg-emerald-400" />
+      </div>
 
-              <div className="hidden flex-1 justify-center px-8 sm:flex">
-                <div className="w-full max-w-md rounded-full bg-background/80 px-4 py-1.5 text-left text-xs font-medium text-muted-foreground shadow-sm">
-                  app.inexport.id/dashboard
-                </div>
-              </div>
+      <div className="hidden flex-1 justify-center px-8 sm:flex">
+        <div className="w-full max-w-md rounded-full bg-background/80 px-4 py-1.5 text-left text-xs font-medium text-muted-foreground shadow-sm dark:bg-black/25 dark:text-white/60">
+          app.inexport.id/dashboard
+        </div>
+      </div>
 
-              <div className="flex items-center gap-1.5 rounded-full bg-background/80 px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-                Secure
-              </div>
-            </div>
+      <div className="flex items-center gap-1.5 rounded-full bg-background/80 px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm dark:bg-black/25 dark:text-white/60">
+        <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+        Secure
+      </div>
+    </div>
 
-            <div className="relative overflow-hidden rounded-[1.75rem] border bg-background">
-              <DashboardMockup />
-
-              {/* Soft overlay shine */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent" />
-            </div>
-          </div>
+    <div className="dashboard-light-scope hero-dashboard-preview relative overflow-hidden rounded-[1.75rem] border bg-[#F8F7F4] text-[#2F2F35] shadow-sm dark:border-white/10 dark:bg-[#F8F7F4]">
+      <DashboardMockup />
+    </div>
+  </div>
 
           {/* Bottom feature strip */}
           <div className="mx-auto mt-8 grid max-w-5xl gap-3 md:grid-cols-3">

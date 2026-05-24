@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import { Be_Vietnam_Pro, Gabarito } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import { ThemeProvider } from "next-themes"
+
+
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ['latin'],
@@ -36,11 +39,26 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="id" className={`${beVietnamPro.variable} ${gabarito.variable} bg-background`}>
+    <html
+      lang="id"
+      suppressHydrationWarning
+      className={`${beVietnamPro.variable} ${gabarito.variable}`}
+    >
       <body className="font-sans antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+        
+            {children}
+            {process.env.NODE_ENV === "production" && <Analytics />}
+         
+          
+        </ThemeProvider>
       </body>
     </html>
   )
 }
+
