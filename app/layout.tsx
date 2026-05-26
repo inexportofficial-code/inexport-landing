@@ -6,11 +6,10 @@ import { ThemeProvider } from "next-themes"
 import Script from "next/script"
 
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        {/* Google tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-3ZTBYS0210"
           strategy="afterInteractive"
