@@ -16,14 +16,14 @@ export default function HomePage() {
     <div className="min-h-screen bg-background">
       <Header />
       <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZTBYS0210"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZTBYS0210"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
 
-  gtag('config', 'G-3ZTBYS0210');
-</script>
+          gtag('config', 'G-3ZTBYS0210');
+      </script>
       <main>
         <HeroSection />
         <TrustSection />
