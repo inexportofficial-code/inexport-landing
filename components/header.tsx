@@ -106,7 +106,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden min-w-0 justify-center xl:flex">
+        <div className="hidden flex-1 min-w-0 justify-center xl:flex">
 <div className="flex min-w-0 max-w-full items-center gap-1.5 rounded-full border bg-background/70 p-1.5 shadow-sm backdrop-blur-xl">
             {navigation.map((item) => {
               const active = isActiveLink(item.href);
