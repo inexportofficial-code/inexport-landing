@@ -72,7 +72,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/82 backdrop-blur-2xl">
-      <nav className="mx-auto grid min-h-[92px] max-w-[1840px] grid-cols-[auto_1fr_auto] items-center gap-4 px-5 py-5 sm:px-7 xl:px-8 2xl:min-h-[104px] 2xl:gap-7 2xl:px-12">
+      <nav className="mx-auto flex min-h-[92px] max-w-[1840px] items-center justify-between gap-4 px-5 py-5 sm:px-7 xl:px-8 2xl:min-h-[104px] 2xl:gap-7 2xl:px-12">
         {/* Logo */}
         <Link
           href="/"
