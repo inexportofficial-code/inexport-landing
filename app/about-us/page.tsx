@@ -174,12 +174,12 @@ const stats = [
 ]
 
 const partnerLogos = [
-  { name: "Logo Ekspora", category: "Mitra Ekspor", initials: "EP", logo: "/logo-ekspora.png" },
-  { name: "Logo Okoce", category: "Komunitas Bisnis", initials: "OK", logo: "/logo_okoce.jpeg" },
-  { name: "Logo Rajut", category: "Komunitas Dagang", initials: "RJ", logo: "/logo_rajut.jpg" },
-  { name: "Logo Tartaruga", category: "Jaringan Bisnis", initials: "TT", logo: "/logo_tartaruga.png" },
-  { name: "Logo Usakti", category: "Mitra Universitas", initials: "US", logo: "/logo_usakti.png" },
-  { name: "Partner Logo", category: "Mitra Pemerintah", initials: "GP", logo: "" },
+  { name: "INEXPORT", category: "Mitra Ekspor", initials: "IN", logo: "/logo-inexport.jpeg" },
+  { name: "Okoce", category: "Komunitas Bisnis", initials: "OK", logo: "/logo_okoce.jpeg" },
+  { name: "Rajutarle", category: "Komunitas Dagang", initials: "RJ", logo: "/logo_rajut.jpg" },
+  { name: "Tartaruga", category: "Jaringan Bisnis", initials: "TT", logo: "/logo_tartaruga.png" },
+  { name: "Usakti", category: "Mitra Universitas", initials: "US", logo: "/logo_usakti.png" },
+  { name: "Mitra Pemerintah", category: "Mitra Pemerintah", initials: "GP", logo: "" },
 ]
 
 const mediaItems = [
