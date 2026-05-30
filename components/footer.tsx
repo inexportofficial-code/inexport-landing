@@ -249,14 +249,14 @@ export function Footer() {
                 <FooterContactItem
                   icon={Mail}
                   label="Email"
-                  value="hello@inexport.id"
-                  href="mailto:hello@inexport.id"
+                  value="inexport.official@gmail.com"
+                  href="mailto:inexport.official@gmail.com"
                 />
                 <FooterContactItem
                   icon={Phone}
                   label="Phone"
-                  value="+62 21 1234 5678"
-                  href="tel:+622112345678"
+                  value="+62 813-8763-6261"
+                  href="tel:+6281387636261"
                 />
                 <FooterContactItem
                   icon={MapPin}
