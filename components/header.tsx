@@ -132,13 +132,13 @@ export function Header() {
         {/* Desktop Actions */}
         <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-3">
           <ThemeToggle />
-          <GoogleTranslate />
-
-          <div className="h-6 w-px bg-border mx-1" />
-            <Button ...>Book Consultation</Button>
-            <Button ...>Open App</Button>
+          
+          <div className="hidden 2xl:block">
+            <GoogleTranslate />
           </div>
-
+          <div className="2xl:hidden">
+          <GoogleTranslate />
+          </div>
 
           <Button
             variant="outline"
