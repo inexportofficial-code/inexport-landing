@@ -125,7 +125,7 @@ const values = [
 
 const team = [
   {
-    name: "Ahmad Rizky",
+    name: "Hasna Choirunnisa",
     role: "Chief Executive Officer",
     shortRole: "CEO",
     icon: Crown,
@@ -133,7 +133,7 @@ const team = [
     focus: "Visi & Strategi Bisnis",
   },
   {
-    name: "Dewi Sartika",
+    name: "Shafira Maudyna",
     role: "Chief Technology Officer",
     shortRole: "CTO",
     icon: Code2,
@@ -141,7 +141,7 @@ const team = [
     focus: "Teknologi & Platform AI",
   },
   {
-    name: "Budi Santoso",
+    name: "Clara",
     role: "Chief Marketing Officer",
     shortRole: "CMO",
     icon: Megaphone,
@@ -149,7 +149,7 @@ const team = [
     focus: "Brand & Growth Marketing",
   },
   {
-    name: "Siti Nurhaliza",
+    name: "Munaa Raudhatul Jannah",
     role: "Chief Product Officer",
     shortRole: "CPO",
     icon: Boxes,
@@ -157,7 +157,7 @@ const team = [
     focus: "Produk & Pengalaman Pengguna",
   },
   {
-    name: "Raka Pradana",
+    name: "Chaerudin Saputra",
     role: "Chief Operating Officer",
     shortRole: "COO",
     icon: Settings2,
