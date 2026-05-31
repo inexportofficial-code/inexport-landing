@@ -20,6 +20,13 @@ const gabarito = Gabarito({
 })
 
 export const metadata: Metadata = {
+  icons: {
+    icon: "/logo-inexport.jpeg",
+    apple: "/logo-inexport.jpeg",
+  },
+}
+
+export const metadata: Metadata = {
   title: 'INEXPORT - Dari Nusantara untuk Dunia',
   description: 'INEXPORT membantu pelaku usaha, UMKM, dan eksportir pemula belajar ekspor, menemukan buyer global, membaca peluang pasar, dan mengelola proses ekspor secara digital.',
   keywords: ['export', 'Indonesia', 'UMKM', 'global trade', 'buyer matching', 'export education'],
