@@ -51,13 +51,13 @@ export function Header() {
           className="group flex shrink-0 items-center gap-3"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-2xl shadow-lg shadow-[#BC1824]/20 transition-transform duration-300 group-hover:scale-105">
+          <div className="relative h-12 w-[150px] shrink-0 overflow-hidden transition-transform duration-300 group-hover:scale-105 sm:w-[170px]">
             <Image
               src="/logo-inexport.jpeg"
               alt="Logo INEXPORT"
               fill
-              className="object-cover"
-              sizes="44px"
+              className="object-contain"
+              sizes="170px"
               priority
             />
           </div>
