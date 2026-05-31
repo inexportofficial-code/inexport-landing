@@ -44,6 +44,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/82 backdrop-blur-2xl">
       <nav className="mx-auto flex min-h-[92px] max-w-[1840px] items-center justify-between gap-4 px-5 py-5 sm:px-7 xl:px-8 2xl:min-h-[104px] 2xl:px-12">
 
+       
         {/* Logo */}
         <Link
           href="/"
@@ -52,7 +53,7 @@ export function Header() {
         >
           <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-2xl shadow-lg shadow-[#BC1824]/20 transition-transform duration-300 group-hover:scale-105">
             <Image
-              src="/public/logo-inexport.jpeg"
+              src="/logo-inexport.jpeg"
               alt="Logo INEXPORT"
               fill
               className="object-cover"
