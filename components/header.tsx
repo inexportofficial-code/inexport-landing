@@ -49,10 +49,15 @@ export function Header() {
           className="group flex shrink-0 items-center gap-3"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#BC1824] to-[#FFA628] shadow-lg shadow-[#BC1824]/20">
-            <div className="absolute inset-0 bg-white/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <span className="relative text-sm font-black tracking-tight text-white font-heading">IN</span>
-          </div>
+          <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-lg shadow-[#BC1824]/20">
+            <Image
+              src="/logo-inexport.jpeg"
+              alt="Logo INEXPORT"
+              fill
+              className="object-cover"
+              sizes="44px"
+            />
+          </div> 
 
           <div className="leading-none">
             <div className="flex items-center whitespace-nowrap">
