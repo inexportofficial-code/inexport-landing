@@ -11,7 +11,9 @@ import {
   Globe2,
   GraduationCap,
   Handshake,
+  ImageIcon,
   Layers3,
+  MapPin,
   Network,
   Rocket,
   ShieldCheck,
@@ -30,9 +32,8 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
 // Simpan file ini di: app/partners/page.tsx
-// Jangan tambahkan "use client" di file ini karena metadata hanya bisa dipakai di Server Component.
+// Jangan tambah "use client" karena metadata hanya bisa dipakai di Server Component.
 
-// ─── SEO ──────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
   title: "Mitra INEXPORT | Kolaborasi Ekspor untuk Bisnis Indonesia",
   description:
@@ -85,7 +86,6 @@ export const metadata: Metadata = {
   },
 }
 
-// ─── JSON-LD ──────────────────────────────────────────────────────────────────
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -100,12 +100,18 @@ const jsonLd = {
   },
 }
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 type PartnerCategory = {
   title: string
   description: string
   partners: string[]
   iconName: "truck" | "building" | "users" | "graduation" | "code" | "handshake"
+}
+
+type PartnerLogo = {
+  name: string
+  category: string
+  initials: string
+  logo?: string
 }
 
 type FeaturedPartner = {
@@ -115,13 +121,6 @@ type FeaturedPartner = {
   initials: string
   description: string
   benefits: string[]
-}
-
-type PartnerLogo = {
-  name: string
-  category: string
-  initials: string
-  logo?: string
 }
 
 type BenefitItem = {
@@ -147,7 +146,6 @@ type ImpactStat = {
   label: string
 }
 
-// ─── Images ───────────────────────────────────────────────────────────────────
 const images = {
   hero:
     "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&h=800&q=80",
@@ -159,7 +157,6 @@ const images = {
     "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&h=600&q=80",
 }
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
 const impactStats: ImpactStat[] = [
   { value: "6+", label: "Kategori Mitra" },
   { value: "360°", label: "Ekosistem Ekspor" },
@@ -167,14 +164,15 @@ const impactStats: ImpactStat[] = [
   { value: "Global", label: "Arah Pasar" },
 ]
 
-// Logo dibuat fallback initials agar tidak error kalau file logo lokal belum ada di /public.
+// Pastikan file logo ini ada di folder /public.
+// Contoh: public/logo-inexport.jpeg, public/logo_okoce.jpeg, dst.
 const partnerLogos: PartnerLogo[] = [
-  { name: "INEXPORT", category: "Platform Ekspor", initials: "IN" },
-  { name: "Okoce", category: "Komunitas Bisnis", initials: "OK" },
-  { name: "Rajutarle", category: "Komunitas Dagang", initials: "RJ" },
-  { name: "Tartaruga", category: "Mitra Logistik", initials: "TT" },
-  { name: "Universitas Trisakti", category: "Mitra Akademik", initials: "UT" },
-  { name: "Ekspora", category: "Mitra Ekspor", initials: "EK" },
+  { name: "INEXPORT", category: "Platform Ekspor", initials: "IN", logo: "/logo-inexport.jpeg" },
+  { name: "Okoce", category: "Komunitas Bisnis", initials: "OK", logo: "/logo_okoce.jpeg" },
+  { name: "Rajutarle", category: "Komunitas Dagang", initials: "RJ", logo: "/logo_rajut.jpg" },
+  { name: "Tartaruga", category: "Mitra Logistik", initials: "TT", logo: "/logo_tartaruga.png" },
+  { name: "Universitas Trisakti", category: "Mitra Akademik", initials: "UT", logo: "/logo_usakti.png" },
+  { name: "Ekspora", category: "Mitra Ekspor", initials: "EK", logo: "/logo-ekspora.png" },
 ]
 
 const partnerCategories: PartnerCategory[] = [
@@ -226,6 +224,7 @@ const featuredPartners: FeaturedPartner[] = [
   {
     name: "Universitas Trisakti",
     type: "Mitra Akademik",
+    logo: "/logo_usakti.png",
     initials: "UT",
     description:
       "Kemitraan strategis untuk kurikulum edukasi ekspor, kolaborasi riset, program mahasiswa, dan pengembangan pelatihan ekspor.",
@@ -234,6 +233,7 @@ const featuredPartners: FeaturedPartner[] = [
   {
     name: "PT Tartaruga",
     type: "Mitra Logistik",
+    logo: "/logo_tartaruga.png",
     initials: "TL",
     description:
       "Mitra logistik yang mendukung konsultasi pengiriman, penanganan kargo, panduan bea cukai, dan alur pengiriman ekspor.",
@@ -327,10 +327,8 @@ const collaborationProcess: CollabStep[] = [
   },
 ]
 
-// ─── Icon helpers ─────────────────────────────────────────────────────────────
 function CategoryIcon({ name, className }: { name: PartnerCategory["iconName"]; className?: string }) {
   const cls = className ?? "h-6 w-6"
-
   const icons = {
     truck: Truck,
     building: Building2,
@@ -339,28 +337,24 @@ function CategoryIcon({ name, className }: { name: PartnerCategory["iconName"]; 
     code: Code2,
     handshake: Handshake,
   }
-
   const Icon = icons[name]
   return <Icon className={cls} />
 }
 
 function BenefitIcon({ name, className }: { name: BenefitItem["iconName"]; className?: string }) {
   const cls = className ?? "h-6 w-6"
-
   const icons = {
     globe: Globe2,
     handshake: Handshake,
     users: Users,
     layers: Layers3,
   }
-
   const Icon = icons[name]
   return <Icon className={cls} />
 }
 
 function TypeIcon({ name, className }: { name: PartnershipType["iconName"]; className?: string }) {
   const cls = className ?? "h-6 w-6"
-
   const icons = {
     truck: Truck,
     graduation: GraduationCap,
@@ -368,22 +362,20 @@ function TypeIcon({ name, className }: { name: PartnershipType["iconName"]; clas
     code: Code2,
     award: Award,
   }
-
   const Icon = icons[name]
   return <Icon className={cls} />
 }
 
-function InitialLogo({ initials, className = "h-9 w-9" }: { initials: string; className?: string }) {
+function InitialLogo({ initials, className = "h-10 w-10" }: { initials: string; className?: string }) {
   return (
     <div
-      className={`${className} flex items-center justify-center rounded-xl bg-gradient-to-br from-[#BC1824] to-[#FFA628] text-xs font-bold text-white`}
+      className={`${className} flex items-center justify-center rounded-full bg-gradient-to-br from-[#BC1824] to-[#FFA628] text-xs font-bold text-white`}
     >
       {initials}
     </div>
   )
 }
 
-// ─── Page ─────────────────────────────────────────────────────────────────────
 export default function PartnersPage() {
   return (
     <div className="min-h-screen bg-background">
@@ -391,7 +383,6 @@ export default function PartnersPage() {
       <Header />
 
       <main>
-        {/* ── HERO ── */}
         <section
           aria-label="Mitra INEXPORT"
           className="relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/30 py-16 sm:py-24"
@@ -510,18 +501,6 @@ export default function PartnersPage() {
                     </div>
                   </div>
                 </div>
-
-                <div className="absolute -bottom-5 left-5 hidden rounded-2xl border bg-background/90 p-4 shadow-xl backdrop-blur-xl sm:block">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#BC1824]/10 text-[#BC1824]">
-                      <Handshake className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold">Terbuka untuk Kolaborasi</p>
-                      <p className="text-xs text-muted-foreground">Bangun ekosistem ekspor bersama</p>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -536,7 +515,6 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* ── LOGO MITRA ── */}
         <section aria-label="Logo Mitra" className="relative overflow-hidden bg-background py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
@@ -560,15 +538,15 @@ export default function PartnersPage() {
                     key={partner.name}
                     className="group relative overflow-hidden rounded-2xl border bg-background p-4 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BC1824]/30 hover:shadow-lg"
                   >
-                    <div className="mx-auto flex h-16 w-full items-center justify-center rounded-xl border bg-muted/30 px-3">
+                    <div className="mx-auto flex h-20 w-full items-center justify-center rounded-xl border bg-white px-4">
                       {partner.logo ? (
-                        <div className="relative h-10 w-full">
+                        <div className="relative h-12 w-full">
                           <Image
                             src={partner.logo}
-                            alt={partner.name}
+                            alt={`Logo ${partner.name}`}
                             fill
-                            className="object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
-                            sizes="100px"
+                            className="object-contain transition-all duration-300 group-hover:scale-105"
+                            sizes="140px"
                           />
                         </div>
                       ) : (
@@ -584,7 +562,6 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* ── GALERI ── */}
         <section aria-label="Galeri Kolaborasi" className="relative overflow-hidden bg-muted/30 py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <SectionHeading
@@ -596,7 +573,7 @@ export default function PartnersPage() {
             <div className="mt-12 grid gap-6 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <div className="group relative overflow-hidden rounded-[2rem] border shadow-2xl">
-                  <div className="relative h-[380px] w-full">
+                  <div className="relative h-[420px] w-full">
                     <Image
                       src={images.workshop}
                       alt="Workshop kemitraan ekspor INEXPORT"
@@ -604,25 +581,33 @@ export default function PartnersPage() {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 60vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                   </div>
 
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/80 ring-1 ring-white/15 backdrop-blur-sm">
+                  <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/80 ring-1 ring-white/15 backdrop-blur-sm">
                       <Video className="h-3.5 w-3.5" />
-                      Workshop Kemitraan Ekspor
+                      Dokumentasi Kolaborasi
                     </div>
-                    <h3 className="font-heading text-2xl font-bold text-white">
-                      Sesi Pelatihan & Business Matching Bersama Mitra
+                    <h3 className="font-heading text-2xl font-bold text-white sm:text-3xl">
+                      Workshop, Business Matching, dan Program Partner
                     </h3>
-                    <p className="mt-2 text-sm text-white/75">
-                      Program kolaborasi intensif bersama mitra logistik, akademik, dan komunitas bisnis ekspor Indonesia.
+                    <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75">
+                      Konten dokumentasi dapat menampilkan kegiatan seminar, pelatihan kampus, sesi komunitas, dan kolaborasi
+                      logistik bersama mitra strategis INEXPORT.
                     </p>
-                    <Button size="sm" className="mt-4 rounded-full border-0 bg-white font-semibold text-[#BC1824] hover:bg-white/90" asChild>
-                      <Link href="#become-partner">
-                        Gabung sebagai Mitra <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-                      </Link>
-                    </Button>
+                    <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                      {[
+                        { title: "Webinar", label: "Partner Event" },
+                        { title: "Training", label: "Academy Program" },
+                        { title: "Network", label: "Community Impact" },
+                      ].map((item) => (
+                        <div key={item.title} className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-sm">
+                          <p className="font-heading text-lg font-bold text-white">{item.title}</p>
+                          <p className="mt-1 text-xs text-white/70">{item.label}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -631,44 +616,54 @@ export default function PartnersPage() {
                 {[
                   {
                     src: images.meeting,
-                    alt: "Pertemuan mitra bisnis INEXPORT",
-                    title: "Pertemuan Mitra Strategis",
-                    href: "/contact",
-                    cta: "Daftar diskusi",
+                    icon: ImageIcon,
+                    alt: "Foto event partner INEXPORT",
+                    title: "Foto Kegiatan Partner",
+                    text: "Dokumentasi seminar, workshop, business matching, atau kegiatan komunitas ekspor.",
                   },
                   {
                     src: images.community,
-                    alt: "Program komunitas ekspor INEXPORT",
-                    title: "Program Komunitas Ekspor",
-                    href: "#partner-network",
-                    cta: "Lihat kategori mitra",
+                    icon: Video,
+                    alt: "Video kolaborasi partner INEXPORT",
+                    title: "Video Kolaborasi",
+                    text: "Gunakan untuk aftermovie, company profile partner, atau highlight program bersama.",
                   },
-                ].map((item) => (
-                  <div key={item.title} className="group relative overflow-hidden rounded-[2rem] border shadow-sm">
-                    <div className="relative h-[172px] w-full">
-                      <Image
-                        src={item.src}
-                        alt={item.alt}
-                        fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        sizes="(max-width: 768px) 100vw, 35vw"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  {
+                    src: images.meeting,
+                    icon: MapPin,
+                    alt: "Aktivitas regional partner INEXPORT",
+                    title: "Aktivitas Partner Regional",
+                    text: "Tampilkan dokumentasi kegiatan partner di kota atau wilayah tertentu.",
+                  },
+                ].map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <div key={item.title} className="group grid overflow-hidden rounded-[2rem] border bg-background shadow-sm sm:grid-cols-[160px_1fr]">
+                      <div className="relative min-h-[150px]">
+                        <Image
+                          src={item.src}
+                          alt={item.alt}
+                          fill
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, 200px"
+                        />
+                        <div className="absolute inset-0 bg-black/10" />
+                      </div>
+                      <div className="p-6">
+                        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#BC1824]/10 text-[#BC1824]">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <h4 className="font-heading text-lg font-semibold text-foreground">{item.title}</h4>
+                        <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
+                      </div>
                     </div>
-                    <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <h4 className="font-heading text-sm font-semibold text-white">{item.title}</h4>
-                      <Link href={item.href} className="mt-1 inline-flex items-center gap-1 text-xs text-white/75 transition-colors hover:text-white">
-                        {item.cta} <ArrowRight className="h-3 w-3" />
-                      </Link>
-                    </div>
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             </div>
           </div>
         </section>
 
-        {/* ── KATEGORI MITRA ── */}
         <section id="partner-network" aria-label="Jaringan Mitra" className="relative overflow-hidden bg-background py-16 sm:py-24">
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute -right-24 top-24 h-96 w-96 rounded-full bg-[#FFA628]/15 blur-3xl" />
@@ -710,7 +705,6 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* ── MITRA UNGGULAN ── */}
         <section aria-label="Mitra Unggulan" className="relative overflow-hidden bg-muted/30 py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <SectionHeading
@@ -745,9 +739,9 @@ export default function PartnersPage() {
                       }`}
                     >
                       {partner.logo ? (
-                        <Image src={partner.logo} alt={partner.name} fill className="object-contain p-1" sizes="56px" />
+                        <Image src={partner.logo} alt={`Logo ${partner.name}`} fill className="object-contain p-1" sizes="56px" />
                       ) : (
-                        <InitialLogo initials={partner.initials} className="h-full w-full" />
+                        <InitialLogo initials={partner.initials} className="h-full w-full rounded-2xl" />
                       )}
                     </div>
                   </div>
@@ -770,7 +764,6 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* ── JADI MITRA ── */}
         <section id="become-partner" aria-label="Jadi Mitra INEXPORT" className="relative overflow-hidden bg-background py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
@@ -817,7 +810,6 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* ── TIPE KEMITRAAN ── */}
         <section aria-label="Tipe Kemitraan" className="relative overflow-hidden bg-muted/30 py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <SectionHeading
@@ -843,7 +835,6 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* ── PROSES ── */}
         <section aria-label="Proses Kolaborasi" className="relative overflow-hidden bg-background py-16 sm:py-24">
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute -right-24 top-24 h-96 w-96 rounded-full bg-[#FFA628]/15 blur-3xl" />
