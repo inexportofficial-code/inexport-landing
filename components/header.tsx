@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -49,15 +50,16 @@ export function Header() {
           className="group flex shrink-0 items-center gap-3"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <div className="relative h-11 w-11 overflow-hidden rounded-2xl shadow-lg shadow-[#BC1824]/20">
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-2xl shadow-lg shadow-[#BC1824]/20 transition-transform duration-300 group-hover:scale-105">
             <Image
               src="/logo-inexport.jpeg"
               alt="Logo INEXPORT"
               fill
               className="object-cover"
               sizes="44px"
+              priority
             />
-          </div> 
+          </div>
 
           <div className="leading-none">
             <div className="flex items-center whitespace-nowrap">
