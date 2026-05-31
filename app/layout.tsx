@@ -26,6 +26,14 @@ export const metadata: Metadata = {
   },
 }
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "INEXPORT",
+  url: "https://inexport.id",
+  logo: "https://inexport.id/logo-inexport.jpeg",  // ← ini yang muncul di Google
+}
+
 export const metadata: Metadata = {
   title: 'INEXPORT - Dari Nusantara untuk Dunia',
   description: 'INEXPORT membantu pelaku usaha, UMKM, dan eksportir pemula belajar ekspor, menemukan buyer global, membaca peluang pasar, dan mengelola proses ekspor secara digital.',
