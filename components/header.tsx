@@ -61,16 +61,6 @@ export function Header() {
               priority
             />
           </div>
-
-          <div className="leading-none">
-            <div className="flex items-center whitespace-nowrap">
-              <span className="text-xl font-bold font-heading text-[#BC1824] 2xl:text-2xl">IN</span>
-              <span className="text-xl font-bold font-heading text-[#FFA628] 2xl:text-2xl">EXPORT</span>
-            </div>
-            <p className="mt-1 hidden text-xs font-medium tracking-wide text-muted-foreground xl:block 2xl:block">
-              Dari Nusantara untuk Dunia
-            </p>
-          </div>
         </Link>
 
         {/* Desktop Navigation - tengah */}
