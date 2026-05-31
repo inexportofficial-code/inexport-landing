@@ -52,7 +52,7 @@ export function Header() {
         >
           <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-2xl shadow-lg shadow-[#BC1824]/20 transition-transform duration-300 group-hover:scale-105">
             <Image
-              src="/logo-inexport.jpeg"
+              src="/public/logo-inexport.jpeg"
               alt="Logo INEXPORT"
               fill
               className="object-cover"
