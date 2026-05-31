@@ -5,13 +5,6 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
-  },
-}
-
-export default nextConfig
-
-const nextConfig = {
-  images: {
     remotePatterns: [
       {
         protocol: "https",
