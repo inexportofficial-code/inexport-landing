@@ -564,143 +564,123 @@ export default function PartnersPage() {
 
         <section aria-label="Galeri Kolaborasi" className="relative overflow-hidden bg-muted/30 py-16 sm:py-24">
           <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#BC1824]/10 blur-3xl" />
-            <div className="absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-[#FFA628]/10 blur-3xl" />
+            <div className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-[#BC1824]/10 blur-3xl" />
+            <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#FFA628]/10 blur-3xl" />
           </div>
 
           <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
             <SectionHeading
               badge="Kolaborasi Nyata"
-              title="Dokumentasi Program & Aktivitas Mitra"
-              description="Tampilkan kegiatan partner INEXPORT dengan tampilan yang lebih clean, premium, dan tidak terasa seperti placeholder."
+              title="Program Partner dalam Ekosistem INEXPORT"
+              description="Tampilkan bentuk kolaborasi mitra dengan layout yang rapi: tidak ada placeholder, tidak ada ruang kosong besar, dan setiap card punya fungsi yang jelas."
             />
 
-            <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:items-stretch">
-              <div className="lg:col-span-8">
-                <div className="group relative min-h-[520px] overflow-hidden rounded-[2rem] border bg-foreground shadow-2xl shadow-black/10">
-                  <Image
-                    src={images.workshop}
-                    alt="Dokumentasi workshop dan business matching INEXPORT"
-                    fill
-                    className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/10" />
-                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 lg:p-10">
-                    <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white/85 ring-1 ring-white/15 backdrop-blur-md">
-                      <Video className="h-3.5 w-3.5" />
-                      Dokumentasi Kemitraan
-                    </div>
-
-                    <h3 className="max-w-3xl font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                      Dari Workshop hingga Business Matching Bersama Partner Strategis
-                    </h3>
-
-                    <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
-                      Gunakan area ini untuk menampilkan dokumentasi kegiatan kampus, sesi komunitas, webinar, kunjungan partner,
-                      dan program kolaborasi ekspor yang sedang berjalan.
-                    </p>
-
-                    <div className="mt-8 grid gap-3 sm:grid-cols-3">
-                      {[
-                        { title: "Workshop", label: "Training & edukasi" },
-                        { title: "Matching", label: "Buyer & network" },
-                        { title: "Activation", label: "Community program" },
-                      ].map((item) => (
-                        <div key={item.title} className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-md">
-                          <p className="font-heading text-lg font-bold text-white">{item.title}</p>
-                          <p className="mt-1 text-xs text-white/65">{item.label}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid gap-5 lg:col-span-4">
-                {[
-                  {
-                    icon: ImageIcon,
-                    title: "Foto Kegiatan Partner",
-                    text: "Dokumentasi seminar, workshop, business matching, dan sesi komunitas ekspor.",
-                    value: "01",
-                  },
-                  {
-                    icon: Video,
-                    title: "Video Highlight",
-                    text: "Aftermovie, recap program, profile partner, atau konten edukasi bersama.",
-                    value: "02",
-                  },
-                  {
-                    icon: MapPin,
-                    title: "Aktivasi Regional",
-                    text: "Tampilkan kegiatan mitra berdasarkan kota, kampus, komunitas, atau wilayah kerja.",
-                    value: "03",
-                  },
-                ].map((item) => {
-                  const Icon = item.icon
-                  return (
-                    <div
-                      key={item.title}
-                      className="group relative overflow-hidden rounded-[1.75rem] border bg-background p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BC1824]/30 hover:shadow-xl"
-                    >
-                      <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#BC1824]/10 blur-2xl transition-transform duration-500 group-hover:scale-150" />
-                      <div className="relative flex items-start justify-between gap-5">
-                        <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-[#BC1824]/10 text-[#BC1824] ring-1 ring-[#BC1824]/10">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <span className="font-heading text-4xl font-bold text-muted-foreground/15">{item.value}</span>
-                      </div>
-                      <div className="relative mt-7">
-                        <h4 className="font-heading text-xl font-semibold tracking-tight text-foreground">{item.title}</h4>
-                        <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.text}</p>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-
-            <div className="mt-6 grid gap-6 md:grid-cols-3">
+            <div className="mt-12 grid gap-6 lg:grid-cols-3">
               {[
                 {
+                  src: images.workshop,
+                  icon: GraduationCap,
+                  title: "Workshop & Academy",
+                  description:
+                    "Program pelatihan ekspor bersama kampus, mentor, komunitas bisnis, dan praktisi industri.",
+                  tag: "Education Partner",
+                },
+                {
                   src: images.meeting,
-                  title: "Sesi Partner Strategis",
-                  label: "Koordinasi program dan peluang kolaborasi",
+                  icon: Handshake,
+                  title: "Business Matching",
+                  description:
+                    "Kolaborasi untuk mempertemukan pelaku usaha dengan jaringan buyer, mentor, dan partner strategis.",
+                  tag: "Market Access",
                 },
                 {
                   src: images.community,
-                  title: "Program Komunitas",
-                  label: "Aktivasi komunitas bisnis dan UMKM ekspor",
+                  icon: Network,
+                  title: "Community Activation",
+                  description:
+                    "Aktivasi komunitas UMKM, asosiasi bisnis, event regional, dan program penguatan eksportir lokal.",
+                  tag: "Community Program",
                 },
-                {
-                  src: images.hero,
-                  title: "Ekosistem Digital",
-                  label: "Integrasi edukasi, layanan, dan jaringan partner",
-                },
-              ].map((item) => (
-                <div key={item.title} className="group relative overflow-hidden rounded-[1.75rem] border bg-background shadow-sm">
-                  <div className="relative h-56 w-full">
-                    <Image
-                      src={item.src}
-                      alt={item.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              ].map((item) => {
+                const Icon = item.icon
+
+                return (
+                  <article
+                    key={item.title}
+                    className="group overflow-hidden rounded-[2rem] border bg-background shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BC1824]/30 hover:shadow-xl"
+                  >
+                    <div className="relative h-72 w-full overflow-hidden">
+                      <Image
+                        src={item.src}
+                        alt={item.title}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        sizes="(max-width: 1024px) 100vw, 33vw"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                      <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15 backdrop-blur-md">
+                        <Icon className="h-3.5 w-3.5" />
+                        {item.tag}
+                      </div>
+                    </div>
+
+                    <div className="p-6">
+                      <h3 className="font-heading text-xl font-bold tracking-tight text-foreground">{item.title}</h3>
+                      <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.description}</p>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+
+            <div className="mt-6 overflow-hidden rounded-[2rem] border bg-foreground text-background shadow-xl">
+              <div className="grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
+                <div className="p-7 sm:p-8 lg:p-10">
+                  <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-background/10 px-4 py-2 text-xs font-semibold text-background/80 ring-1 ring-background/15">
+                    <Sparkles className="h-3.5 w-3.5 text-[#FFA628]" />
+                    Partnership Highlight
                   </div>
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <p className="font-heading text-lg font-semibold text-white">{item.title}</p>
-                    <p className="mt-1 text-xs leading-5 text-white/70">{item.label}</p>
+
+                  <h3 className="max-w-3xl font-heading text-2xl font-bold tracking-tight sm:text-3xl">
+                    Bangun program bersama yang langsung terhubung dengan kebutuhan eksportir Indonesia.
+                  </h3>
+
+                  <p className="mt-4 max-w-2xl text-sm leading-7 text-background/70 sm:text-base">
+                    Section ini bisa dipakai untuk menampilkan dokumentasi partner, campaign bersama, program kampus,
+                    training ekspor, sampai event business matching tanpa membuat halaman terasa penuh atau kosong.
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    {[
+                      "Webinar",
+                      "Bootcamp",
+                      "Mentoring",
+                      "Logistics Support",
+                      "Market Access",
+                    ].map((item) => (
+                      <span key={item} className="rounded-full bg-background/10 px-4 py-2 text-xs font-semibold text-background/75 ring-1 ring-background/15">
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </div>
-              ))}
+
+                <div className="relative min-h-[280px] lg:min-h-full">
+                  <Image
+                    src={images.hero}
+                    alt="Kolaborasi ekosistem ekspor INEXPORT"
+                    fill
+                    className="object-cover opacity-80"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/30 to-transparent lg:bg-gradient-to-l" />
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="partner-network" aria-label="Jaringan Mitra" className="relative overflow-hidden bg-background py-16 sm:py-24">
+        <section id="pa aria-label="Jaringan Mitra" className="relative overflow-hidden bg-background py-16 sm:py-24">
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute -right-24 top-24 h-96 w-96 rounded-full bg-[#FFA628]/15 blur-3xl" />
             <div className="absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-[#BC1824]/10 blur-3xl" />
