@@ -680,7 +680,11 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        <section id="pa aria-label="Jaringan Mitra" className="relative overflow-hidden bg-background py-16 sm:py-24">
+        <section
+          id="partner-network"
+          aria-label="Jaringan Mitra"
+          className="relative overflow-hidden bg-background py-16 sm:py-24"
+        >
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute -right-24 top-24 h-96 w-96 rounded-full bg-[#FFA628]/15 blur-3xl" />
             <div className="absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-[#BC1824]/10 blur-3xl" />
