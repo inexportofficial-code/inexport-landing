@@ -5,7 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  Eye,
+  Compass,
   FileText,
   Globe2,
   Handshake,
@@ -27,9 +27,9 @@ import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://inexport.id"),
-  title: "Tentang INEXPORT | Cerita di Balik Ekosistem Ekspor Digital Indonesia",
+  title: "Tentang INEXPORT | Cerita Ekosistem Ekspor Digital Indonesia",
   description:
-    "Kenali cerita INEXPORT, ekosistem ekspor digital Indonesia yang lahir untuk membantu pelaku usaha memahami ekspor, membangun kesiapan bisnis, dan membawa produk Nusantara ke pasar global.",
+    "INEXPORT lahir untuk membantu pelaku usaha Indonesia memahami ekspor, membangun kesiapan bisnis, dan membawa produk Nusantara menuju pasar global melalui edukasi, teknologi, dan kolaborasi.",
   keywords: [
     "tentang INEXPORT",
     "cerita INEXPORT",
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
     "ekspor UMKM Indonesia",
     "produk Indonesia go global",
     "belajar ekspor",
-    "komunitas ekspor",
-    "ekspor produk Nusantara",
+    "produk Nusantara",
+    "pasar global",
   ],
   authors: [{ name: "INEXPORT" }],
   creator: "INEXPORT",
@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     canonical: "/about-us",
   },
   openGraph: {
-    title: "Tentang INEXPORT | Cerita Ekspor Digital Indonesia",
+    title: "Tentang INEXPORT | Cerita Ekosistem Ekspor Digital Indonesia",
     description:
-      "INEXPORT hadir untuk membantu produk Indonesia bergerak dari pasar lokal menuju peluang global melalui edukasi, teknologi, dan ekosistem pendukung.",
+      "Cerita di balik INEXPORT: membantu produk Indonesia bergerak dari pasar lokal menuju peluang global.",
     url: "https://inexport.id/about-us",
     siteName: "INEXPORT",
     locale: "id_ID",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Tentang INEXPORT",
     description:
-      "Cerita di balik INEXPORT, ekosistem ekspor digital untuk membantu produk Indonesia masuk pasar global.",
+      "Cerita di balik ekosistem ekspor digital untuk membantu produk Indonesia masuk pasar global.",
     images: ["https://inexport.id/logo-inexport.jpeg"],
   },
   robots: {
@@ -139,40 +139,40 @@ const jsonLd = [
 
 const storyPoints = [
   {
-    title: "Banyak produk lokal punya kualitas, tapi belum punya arah ekspor yang jelas.",
+    title: "Produk lokal punya potensi, tetapi jalur ekspor sering terasa jauh.",
     description:
-      "Pelaku usaha sering sudah punya produk yang layak, tetapi bingung memulai dari mana: dokumen, harga, buyer, negara tujuan, standar produk, hingga logistik.",
+      "Banyak pelaku usaha sudah memiliki produk yang kuat, namun masih bingung memulai dari dokumen, standar produk, harga, buyer, hingga logistik.",
   },
   {
-    title: "Informasi ekspor tersebar, teknis, dan tidak selalu mudah dipahami pemula.",
+    title: "Informasi ekspor sering tersebar dan terlalu teknis.",
     description:
-      "Banyak materi ekspor tersedia, tetapi belum selalu disusun sesuai perjalanan nyata pelaku usaha yang baru ingin masuk pasar internasional.",
+      "INEXPORT hadir untuk menyusun informasi itu menjadi perjalanan yang lebih mudah dipahami, terutama untuk bisnis yang baru ingin masuk pasar global.",
   },
   {
-    title: "INEXPORT hadir untuk menyederhanakan proses awal itu.",
+    title: "Kami ingin membangun titik awal yang lebih jelas.",
     description:
-      "Kami ingin membuat ekspor terasa lebih terarah: memahami produk, membaca pasar, menyiapkan dokumen, dan membangun koneksi secara bertahap.",
+      "Bukan sekadar platform, INEXPORT dirancang sebagai ruang belajar, persiapan, dan kolaborasi untuk membantu bisnis Indonesia melangkah lebih percaya diri.",
   },
 ]
 
 const beliefs = [
   {
     icon: Lightbulb,
-    title: "Ekspor harus bisa dipahami",
+    title: "Ekspor bisa dipelajari",
     description:
-      "Kami percaya ekspor tidak harus terasa jauh dan rumit. Dengan bahasa yang tepat, proses yang panjang bisa dipahami secara bertahap.",
+      "Dengan alur yang tepat, ekspor tidak harus terasa rumit sejak awal.",
   },
   {
     icon: Users,
-    title: "Pelaku usaha butuh ekosistem",
+    title: "Bisnis butuh ekosistem",
     description:
-      "Bisnis tidak cukup hanya diberi teori. Mereka membutuhkan mentor, komunitas, mitra, dan ruang untuk belajar dari praktik.",
+      "Pelaku usaha membutuhkan komunitas, mentor, mitra, dan arahan yang relevan.",
   },
   {
     icon: Globe2,
-    title: "Produk Nusantara layak dipercaya",
+    title: "Produk Indonesia layak global",
     description:
-      "Banyak produk Indonesia memiliki cerita, kualitas, dan potensi yang kuat untuk dikenalkan ke pasar internasional.",
+      "Produk Nusantara memiliki kualitas, cerita, dan potensi untuk dipercaya dunia.",
   },
 ]
 
@@ -181,52 +181,52 @@ const approach = [
     icon: BookOpen,
     title: "Edukasi yang bertahap",
     description:
-      "Materi ekspor disusun agar pelaku usaha bisa memahami fondasi ekspor tanpa langsung terbebani istilah teknis.",
+      "Kami menyusun pembelajaran ekspor agar lebih ramah untuk pemula dan bisnis yang sedang naik kelas.",
   },
   {
     icon: FileText,
     title: "Persiapan yang praktis",
     description:
-      "Kami membantu bisnis memahami kesiapan produk, dokumen, harga, packaging, dan kebutuhan operasional dasar.",
+      "Mulai dari kesiapan produk, dokumen, harga, packaging, sampai dasar operasional ekspor.",
   },
   {
     icon: Network,
     title: "Koneksi yang relevan",
     description:
-      "INEXPORT menghubungkan pelaku usaha dengan komunitas, mentor, dan mitra pendukung perjalanan ekspor.",
+      "Kami menghubungkan pelaku usaha dengan komunitas, mentor, mitra, dan ekosistem pendukung.",
   },
   {
     icon: Handshake,
-    title: "Kolaborasi jangka panjang",
+    title: "Kolaborasi berkelanjutan",
     description:
-      "Kami membangun ekosistem yang bukan hanya membantu bisnis mulai ekspor, tetapi juga bertumbuh secara berkelanjutan.",
+      "INEXPORT dibangun untuk menjadi ruang tumbuh bersama, bukan hanya tempat mencari informasi.",
   },
 ]
 
 const timeline = [
   {
     label: "Awal Cerita",
-    title: "Melihat jarak antara produk lokal dan pasar global",
+    title: "Melihat potensi besar produk Indonesia",
     description:
-      "INEXPORT berangkat dari keresahan bahwa banyak produk Indonesia punya potensi, tetapi belum semua pelaku usaha punya akses, pengetahuan, dan jaringan untuk masuk pasar internasional.",
+      "Kami melihat banyak produk lokal memiliki kualitas yang bisa bersaing, tetapi belum semua bisnis tahu cara masuk ke pasar internasional.",
   },
   {
-    label: "Fokus Kami",
-    title: "Membuat proses ekspor lebih mudah dipelajari",
+    label: "Masalah Utama",
+    title: "Ekspor terasa kompleks bagi pemula",
     description:
-      "Kami menyusun pendekatan yang lebih ramah untuk pemula: mulai dari edukasi, kesiapan produk, pemahaman pasar, hingga pengenalan ekosistem ekspor.",
+      "Regulasi, dokumen, riset pasar, harga, logistik, dan buyer sering membuat pelaku usaha ragu untuk memulai.",
   },
   {
-    label: "Hari Ini",
-    title: "Membangun ekosistem, bukan sekadar platform",
+    label: "Peran INEXPORT",
+    title: "Menyusun perjalanan ekspor yang lebih jelas",
     description:
-      "INEXPORT dikembangkan sebagai ruang kolaborasi antara pelaku usaha, komunitas, akademisi, mentor, dan mitra pendukung ekspor.",
+      "Kami membantu pelaku usaha memahami langkah awal, membangun kesiapan, dan menemukan dukungan yang relevan.",
   },
   {
-    label: "Ke Depan",
-    title: "Mendorong lebih banyak produk Nusantara dipercaya global",
+    label: "Tujuan Kami",
+    title: "Membawa lebih banyak produk Nusantara ke dunia",
     description:
-      "Kami ingin membantu bisnis Indonesia tidak hanya mencoba ekspor, tetapi membangun kesiapan yang lebih kuat untuk bertahan di pasar internasional.",
+      "Kami ingin produk Indonesia tidak hanya dikenal lokal, tetapi juga dipercaya dan diterima di pasar global.",
   },
 ]
 
@@ -241,7 +241,7 @@ export default function AboutUsPage() {
       <Header />
 
       <main>
-        {/* HERO STORY */}
+        {/* HERO */}
         <section
           aria-label="Tentang INEXPORT"
           className="relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/30 py-16 sm:py-24"
@@ -265,24 +265,25 @@ export default function AboutUsPage() {
                 </Badge>
 
                 <h1 className="mx-auto max-w-4xl font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:mx-0 lg:text-6xl">
-                  Kami percaya produk Indonesia{" "}
+                  Kami membangun jembatan untuk{" "}
                   <span className="gradient-primary-text">
-                    layak dikenal dunia
-                  </span>
+                    produk Indonesia
+                  </span>{" "}
+                  menuju dunia
                 </h1>
 
                 <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg lg:mx-0">
-                  INEXPORT lahir dari satu pertanyaan sederhana: bagaimana jika
-                  pelaku usaha Indonesia punya tempat yang lebih jelas untuk
-                  belajar, bersiap, dan melangkah menuju pasar global?
+                  INEXPORT lahir dari keyakinan bahwa banyak produk Indonesia
+                  punya kualitas dan cerita yang layak dikenal global. Yang
+                  sering kurang bukan potensinya, tetapi akses, arah, dan
+                  pendampingan yang mudah dipahami.
                 </p>
 
                 <div className="mt-8 rounded-[2rem] border bg-background/75 p-5 text-left shadow-sm backdrop-blur-xl">
                   <p className="text-sm leading-7 text-muted-foreground">
-                    Kami bukan hanya ingin membuat platform. Kami ingin
-                    membangun jembatan antara produk lokal, pengetahuan ekspor,
-                    dan ekosistem yang membantu bisnis Indonesia bergerak lebih
-                    percaya diri.
+                    Kami ingin membantu pelaku usaha bergerak dari kebingungan
+                    menuju kesiapan: memahami pasar, menyiapkan produk, dan
+                    membangun koneksi yang tepat untuk mulai melangkah.
                   </p>
                 </div>
 
@@ -303,7 +304,7 @@ export default function AboutUsPage() {
                     className="h-12 rounded-full bg-background/70 px-6 font-semibold shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5"
                     asChild
                   >
-                    <Link href="/partners">Bangun Kolaborasi</Link>
+                    <Link href="/contact">Hubungi Kami</Link>
                   </Button>
                 </div>
               </div>
@@ -311,47 +312,60 @@ export default function AboutUsPage() {
               <div className="relative lg:col-span-6">
                 <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-[#BC1824]/15 via-[#FFA628]/10 to-transparent blur-3xl" />
 
-                <div className="relative overflow-hidden rounded-[2.25rem] border bg-background/80 p-3 shadow-2xl shadow-black/10 backdrop-blur-xl sm:p-4">
-                  <div className="mb-3 flex items-center justify-between rounded-2xl border bg-muted/40 px-4 py-3">
-                    <div className="flex items-center gap-2">
-                      <span className="h-3 w-3 rounded-full bg-[#E86C6C]" />
-                      <span className="h-3 w-3 rounded-full bg-[#FFA628]" />
-                      <span className="h-3 w-3 rounded-full bg-emerald-400" />
-                    </div>
-
-                    <div className="hidden rounded-full bg-background/80 px-4 py-1.5 text-xs font-medium text-muted-foreground shadow-sm sm:block">
-                      inexport.id/about-us
-                    </div>
-
-                    <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-                      Terverifikasi
-                    </div>
-                  </div>
-
-                  <div className="relative overflow-hidden rounded-[1.75rem]">
-                    <div className="relative h-[390px] w-full">
-                      <Image
-                        src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1000&h=750&fit=crop"
-                        alt="Kolaborasi bisnis untuk mendukung ekspor Indonesia"
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        priority
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                    </div>
-
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white/85 ring-1 ring-white/15 backdrop-blur-md">
-                        <Globe2 className="h-3.5 w-3.5 text-[#FFA628]" />
-                        Dari produk lokal ke peluang global
+                <div className="relative overflow-hidden rounded-[2.25rem] border bg-background/80 p-4 shadow-2xl shadow-black/10 backdrop-blur-xl">
+                  <div className="grid gap-4">
+                    <div className="relative overflow-hidden rounded-[1.75rem]">
+                      <div className="relative h-[310px] w-full">
+                        <Image
+                          src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1000&h=700&fit=crop"
+                          alt="Diskusi bisnis untuk membangun arah ekspor"
+                          fill
+                          priority
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                       </div>
 
-                      <h2 className="max-w-xl font-heading text-2xl font-bold text-white">
-                        Ekspor bukan hanya tentang pengiriman barang, tetapi
-                        tentang kesiapan, kepercayaan, dan koneksi.
-                      </h2>
+                      <div className="absolute bottom-0 left-0 right-0 p-6">
+                        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white/85 ring-1 ring-white/15 backdrop-blur-md">
+                          <Compass className="h-3.5 w-3.5 text-[#FFA628]" />
+                          Arah yang lebih jelas
+                        </div>
+
+                        <h2 className="max-w-xl font-heading text-2xl font-bold text-white">
+                          Ekspor bukan hanya soal mengirim barang. Ekspor adalah
+                          soal kesiapan, kepercayaan, dan koneksi.
+                        </h2>
+                      </div>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="rounded-[1.5rem] border bg-background p-5">
+                        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#BC1824]/10 text-[#BC1824]">
+                          <Target className="h-5 w-5" />
+                        </div>
+                        <h3 className="font-heading text-lg font-semibold text-foreground">
+                          Fokus pada kesiapan
+                        </h3>
+                        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                          Produk, dokumen, pasar, dan langkah awal ekspor dibuat
+                          lebih mudah dipahami.
+                        </p>
+                      </div>
+
+                      <div className="rounded-[1.5rem] border bg-foreground p-5 text-background">
+                        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-background/10 text-[#FFA628]">
+                          <Globe2 className="h-5 w-5" />
+                        </div>
+                        <h3 className="font-heading text-lg font-semibold">
+                          Berpikir global
+                        </h3>
+                        <p className="mt-2 text-sm leading-6 text-background/65">
+                          Membantu produk Nusantara menemukan peluang yang lebih
+                          luas di pasar internasional.
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -361,13 +375,12 @@ export default function AboutUsPage() {
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#BC1824]/10 text-[#BC1824]">
                       <Rocket className="h-5 w-5" />
                     </div>
-
                     <div>
                       <p className="text-sm font-semibold">
                         Gerakan Ekspor Digital
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Dibangun untuk bisnis Indonesia
+                        Dibangun dari Indonesia
                       </p>
                     </div>
                   </div>
@@ -377,7 +390,7 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        {/* ORIGIN STORY */}
+        {/* STORY */}
         <section className="relative overflow-hidden bg-background py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
@@ -391,13 +404,11 @@ export default function AboutUsPage() {
 
                 <div className="mt-8 rounded-[2rem] border bg-foreground p-6 text-background shadow-xl">
                   <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-background/10 ring-1 ring-background/15">
-                    <Target className="h-6 w-6 text-[#FFA628]" />
+                    <Lightbulb className="h-6 w-6 text-[#FFA628]" />
                   </div>
-
                   <h3 className="font-heading text-2xl font-semibold tracking-tight">
                     Kami ingin membuat ekspor terasa lebih dekat.
                   </h3>
-
                   <p className="mt-3 text-sm leading-7 text-background/65">
                     Bukan dengan menyederhanakan realitanya, tetapi dengan
                     menyusun jalurnya agar pelaku usaha bisa memahami langkahnya
@@ -424,7 +435,6 @@ export default function AboutUsPage() {
                           <h3 className="font-heading text-xl font-semibold text-foreground">
                             {item.title}
                           </h3>
-
                           <p className="mt-3 text-sm leading-7 text-muted-foreground">
                             {item.description}
                           </p>
@@ -436,10 +446,10 @@ export default function AboutUsPage() {
 
                 <div className="mt-6 rounded-[2rem] border bg-muted/35 p-6">
                   <p className="text-sm leading-7 text-muted-foreground">
-                    Maka dari itu, halaman ini bukan untuk mengulang apa yang
-                    sudah ada di home. Ini adalah cerita tentang alasan kami
-                    membangun INEXPORT: agar lebih banyak pelaku usaha Indonesia
-                    punya titik awal yang jelas untuk masuk ke pasar global.
+                    Karena itu, About Us ini tidak mengulang isi home. Halaman
+                    ini menjelaskan alasan INEXPORT dibangun: agar pelaku usaha
+                    Indonesia punya titik awal yang lebih jelas untuk memahami
+                    dan memulai ekspor.
                   </p>
                 </div>
               </div>
@@ -458,7 +468,7 @@ export default function AboutUsPage() {
           <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
             <SectionHeading
               badge="Perjalanan Kami"
-              title="INEXPORT dibangun sebagai perjalanan, bukan sekadar halaman platform"
+              title="INEXPORT dibangun sebagai perjalanan, bukan sekadar platform"
               description="Kami melihat ekspor sebagai proses bertahap: memahami, mempersiapkan, terhubung, lalu bertumbuh."
             />
 
@@ -466,16 +476,14 @@ export default function AboutUsPage() {
               {timeline.map((item) => (
                 <div
                   key={item.label}
-                  className="group relative overflow-hidden rounded-[1.75rem] border bg-background p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BC1824]/30 hover:shadow-xl"
+                  className="rounded-[1.75rem] border bg-background p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BC1824]/30 hover:shadow-xl"
                 >
                   <div className="mb-5 inline-flex rounded-full bg-[#BC1824]/10 px-3 py-1 text-xs font-semibold text-[#BC1824]">
                     {item.label}
                   </div>
-
                   <h3 className="font-heading text-xl font-semibold text-foreground">
                     {item.title}
                   </h3>
-
                   <p className="mt-3 text-sm leading-7 text-muted-foreground">
                     {item.description}
                   </p>
@@ -485,7 +493,7 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        {/* BELIEFS */}
+        {/* BELIEF */}
         <section className="relative overflow-hidden bg-background py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -508,21 +516,6 @@ export default function AboutUsPage() {
                   manusiawi: mengedukasi, memberi konteks, lalu menghubungkan
                   pelaku usaha dengan ekosistem yang relevan.
                 </p>
-
-                <div className="mt-7 flex flex-col gap-3">
-                  {[
-                    "Tidak semua bisnis harus langsung ekspor besar",
-                    "Yang penting adalah mulai dengan kesiapan yang benar",
-                    "Ekosistem yang kuat membuat perjalanan lebih ringan",
-                  ].map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#BC1824]" />
-                      <p className="text-sm leading-6 text-muted-foreground">
-                        {item}
-                      </p>
-                    </div>
-                  ))}
-                </div>
               </div>
 
               <div className="lg:col-span-7">
@@ -538,11 +531,9 @@ export default function AboutUsPage() {
                         <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#BC1824]/10 text-[#BC1824] ring-1 ring-[#BC1824]/10">
                           <Icon className="h-6 w-6" />
                         </div>
-
                         <h3 className="font-heading text-lg font-semibold text-foreground">
                           {item.title}
                         </h3>
-
                         <p className="mt-3 text-sm leading-7 text-muted-foreground">
                           {item.description}
                         </p>
@@ -579,11 +570,9 @@ export default function AboutUsPage() {
                       <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#BC1824]/10 to-[#FFA628]/10 text-[#BC1824] ring-1 ring-[#BC1824]/10">
                         <Icon className="h-6 w-6" />
                       </div>
-
                       <h3 className="font-heading text-lg font-semibold text-foreground">
                         {item.title}
                       </h3>
-
                       <p className="mt-3 text-sm leading-7 text-muted-foreground">
                         {item.description}
                       </p>
@@ -595,13 +584,8 @@ export default function AboutUsPage() {
           </div>
         </section>
 
-        {/* CLOSING STORY */}
+        {/* CLOSING */}
         <section className="relative overflow-hidden bg-background py-16 sm:py-24">
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -right-40 top-20 h-96 w-96 rounded-full bg-[#FFA628]/10 blur-3xl" />
-            <div className="absolute -left-40 bottom-20 h-96 w-96 rounded-full bg-[#BC1824]/10 blur-3xl" />
-          </div>
-
           <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
             <div className="overflow-hidden rounded-[2rem] border bg-foreground p-1 text-background shadow-2xl">
               <div className="relative overflow-hidden rounded-[1.75rem] p-7 sm:p-10">
