@@ -1,11 +1,7 @@
+import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import type { ElementType } from "react"
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
-import { SectionHeading } from "@/components/section-heading"
-import { CTASection } from "@/components/cta-section"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
   ArrowRight,
   Award,
@@ -18,51 +14,212 @@ import {
   FileText,
   Globe2,
   GraduationCap,
-  Laptop,
+  Handshake,
   Library,
   MessageCircle,
   PlayCircle,
   Search,
   ShieldCheck,
   Sparkles,
-  Star,
   Target,
   TrendingUp,
+  Truck,
   Users,
   Video,
 } from "lucide-react"
 
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
+import { SectionHeading } from "@/components/section-heading"
+import { CTASection } from "@/components/cta-section"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://inexport.id"),
+  title: "INEXPORT Academy | Belajar Ekspor Online untuk UMKM Indonesia",
+  description:
+    "INEXPORT Academy adalah pusat belajar ekspor online untuk UMKM, eksportir pemula, dan bisnis Indonesia yang ingin memahami dokumen ekspor, riset pasar, buyer, logistik, dan strategi go global.",
+  keywords: [
+    "INEXPORT Academy",
+    "belajar ekspor online",
+    "kursus ekspor Indonesia",
+    "pelatihan ekspor UMKM",
+    "kelas ekspor online",
+    "dokumen ekspor",
+    "cara mencari buyer luar negeri",
+    "riset pasar ekspor",
+    "export academy Indonesia",
+    "pelatihan ekspor digital",
+  ],
+  authors: [{ name: "INEXPORT" }],
+  creator: "INEXPORT",
+  publisher: "INEXPORT",
+  alternates: {
+    canonical: "/export-academy",
+  },
+  openGraph: {
+    title: "INEXPORT Academy | Belajar Ekspor Online dari Nol",
+    description:
+      "Belajar ekspor secara bertahap: dasar ekspor, dokumen, riset pasar, buyer, logistik, dan strategi masuk pasar global.",
+    url: "https://inexport.id/export-academy",
+    siteName: "INEXPORT",
+    locale: "id_ID",
+    type: "website",
+    images: [
+      {
+        url: "https://inexport.id/logo-inexport.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "INEXPORT Academy",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "INEXPORT Academy | Belajar Ekspor Online",
+    description:
+      "Platform belajar ekspor untuk membantu UMKM dan bisnis Indonesia siap masuk pasar global.",
+    images: ["https://inexport.id/logo-inexport.jpeg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+}
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "INEXPORT",
+    url: "https://inexport.id",
+    logo: "https://inexport.id/logo-inexport.jpeg",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "INEXPORT Academy",
+    url: "https://inexport.id/export-academy",
+    headline: "INEXPORT Academy | Belajar Ekspor Online untuk UMKM Indonesia",
+    description:
+      "Pusat pembelajaran ekspor digital untuk membantu UMKM dan eksportir pemula memahami ekspor dari dasar hingga siap masuk pasar global.",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "INEXPORT",
+      url: "https://inexport.id",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: "INEXPORT Academy",
+    description:
+      "Program belajar ekspor online yang membahas dasar ekspor, dokumen, riset pasar, pencarian buyer, logistik, dan strategi go global.",
+    provider: {
+      "@type": "Organization",
+      name: "INEXPORT",
+      sameAs: "https://inexport.id",
+    },
+    educationalLevel: "Beginner to Advanced",
+    teaches: [
+      "Export fundamentals",
+      "Export documentation",
+      "International market research",
+      "Buyer acquisition",
+      "Export logistics",
+      "Export business strategy",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://inexport.id",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Export Academy",
+        item: "https://inexport.id/export-academy",
+      },
+    ],
+  },
+]
+
 const academyStats = [
-  { value: "50+", label: "Online Courses" },
-  { value: "200+", label: "Video Lessons" },
-  { value: "Live", label: "Webinar Sessions" },
-  { value: "24/7", label: "Self-paced Access" },
+  { value: "4", label: "Learning Stage" },
+  { value: "Live", label: "Webinar Session" },
+  { value: "Praktis", label: "Template & Checklist" },
+  { value: "Global", label: "Market Orientation" },
 ]
 
 const learningFormats = [
   {
-    icon: Laptop,
-    title: "Self-Paced Online Course",
+    icon: BookOpen,
+    title: "Modul Bertahap",
     description:
-      "Belajar ekspor kapan saja melalui modul video, materi bacaan, checklist, dan quiz interaktif.",
+      "Belajar ekspor dari dasar dengan alur yang mudah diikuti: produk, dokumen, pasar, buyer, dan pengiriman.",
   },
   {
     icon: Video,
-    title: "Live Webinar & Masterclass",
+    title: "Webinar & Live Class",
     description:
-      "Ikuti sesi live bersama mentor ekspor, praktisi logistik, buyer relation, dan ahli dokumen ekspor.",
+      "Ikuti sesi live untuk membahas studi kasus, update peluang pasar, dokumen ekspor, dan strategi masuk pasar.",
+  },
+  {
+    icon: FileText,
+    title: "Template Praktis",
+    description:
+      "Gunakan checklist, contoh dokumen, worksheet riset pasar, dan panduan kesiapan produk untuk latihan mandiri.",
   },
   {
     icon: MessageCircle,
-    title: "Mentor Discussion",
+    title: "Diskusi Mentor",
     description:
-      "Diskusi studi kasus, validasi produk, strategi market entry, dan tanya jawab seputar ekspor.",
+      "Bahas tantangan bisnis, validasi produk, strategi harga, dan kesiapan ekspor bersama ekosistem pendukung.",
+  },
+]
+
+const learningPath = [
+  {
+    step: "01",
+    title: "Export Foundation",
+    description:
+      "Mulai dari memahami apa itu ekspor, alur perdagangan internasional, istilah dasar, risiko, dan mindset bisnis global.",
+    lessons: ["Dasar ekspor", "Trade terms", "Export mindset"],
   },
   {
-    icon: Award,
-    title: "Certificate of Completion",
+    step: "02",
+    title: "Product & Business Readiness",
     description:
-      "Dapatkan sertifikat setelah menyelesaikan learning path dan assessment di dalam platform.",
+      "Cek kesiapan produk, kapasitas produksi, legalitas, packaging, harga, dan kemampuan memenuhi permintaan buyer.",
+    lessons: ["Product readiness", "Pricing", "Packaging"],
+  },
+  {
+    step: "03",
+    title: "Market Research & Buyer",
+    description:
+      "Pelajari cara memilih negara tujuan, membaca permintaan pasar, memahami kompetitor, dan menyusun profil buyer.",
+    lessons: ["Target market", "Demand analysis", "Buyer profile"],
+  },
+  {
+    step: "04",
+    title: "Documentation & Execution",
+    description:
+      "Pahami dokumen ekspor, komunikasi buyer, negosiasi, logistik, dan langkah awal untuk mulai transaksi internasional.",
+    lessons: ["Documents", "Buyer communication", "Logistics"],
   },
 ]
 
@@ -71,51 +228,51 @@ const courses = [
     icon: BookOpen,
     title: "Export Fundamental for Beginners",
     description:
-      "Pahami dasar-dasar ekspor, istilah perdagangan internasional, alur proses, risiko, dan peluang pasar global.",
+      "Kelas dasar untuk memahami alur ekspor, istilah perdagangan, peluang global, dan kesiapan awal bisnis.",
     level: "Beginner",
-    duration: "8 hours",
-    modules: "12 modules",
-    type: "Online Course",
+    duration: "8 jam",
+    modules: "12 modul",
+    type: "Foundation",
   },
   {
     icon: FileText,
     title: "Export Documentation & Compliance",
     description:
-      "Pelajari commercial invoice, packing list, certificate of origin, HS Code, Incoterms, dan dokumen penting lainnya.",
+      "Pelajari invoice, packing list, COO, HS Code, Incoterms, dan dokumen penting dalam proses ekspor.",
     level: "Intermediate",
-    duration: "6 hours",
-    modules: "8 modules",
+    duration: "6 jam",
+    modules: "8 modul",
     type: "Workshop",
   },
   {
     icon: Search,
     title: "International Market Research",
     description:
-      "Belajar mencari negara tujuan, membaca demand, menganalisis kompetitor, dan menentukan market entry strategy.",
+      "Belajar memilih negara tujuan, membaca demand, menganalisis kompetitor, dan menentukan strategi masuk pasar.",
     level: "Intermediate",
-    duration: "10 hours",
-    modules: "15 modules",
-    type: "Online Course",
+    duration: "10 jam",
+    modules: "15 modul",
+    type: "Research",
   },
   {
-    icon: TrendingUp,
+    icon: Handshake,
     title: "Global Buyer Acquisition",
     description:
-      "Strategi menemukan buyer global, membuat buyer profile, menyusun offer, dan membangun komunikasi B2B.",
+      "Strategi menemukan buyer global, menyusun offer, membangun komunikasi B2B, dan melakukan follow-up.",
     level: "Advanced",
-    duration: "9 hours",
-    modules: "10 modules",
+    duration: "9 jam",
+    modules: "10 modul",
     type: "Masterclass",
   },
   {
-    icon: Globe2,
-    title: "Export Market Entry Strategy",
+    icon: Truck,
+    title: "Export Logistics & Shipping",
     description:
-      "Pelajari strategi masuk pasar internasional, validasi produk, pricing, channel distribution, dan positioning.",
-    level: "Advanced",
-    duration: "12 hours",
-    modules: "14 modules",
-    type: "Online Course",
+      "Pahami pengiriman, freight forwarding, estimasi biaya, packaging, dan koordinasi logistik ekspor.",
+    level: "Intermediate",
+    duration: "7 jam",
+    modules: "9 modul",
+    type: "Logistics",
   },
   {
     icon: BarChart3,
@@ -123,40 +280,9 @@ const courses = [
     description:
       "Bangun sistem penjualan ekspor yang lebih scalable melalui data, repeat order, distributor, dan partnership.",
     level: "Advanced",
-    duration: "11 hours",
-    modules: "16 modules",
-    type: "Program",
-  },
-]
-
-const learningPath = [
-  {
-    step: "01",
-    title: "Foundation",
-    description:
-      "Mulai dari pemahaman dasar ekspor, istilah perdagangan, regulasi umum, dan kesiapan mental bisnis global.",
-    lessons: ["Export Basic", "Trade Terms", "Export Mindset"],
-  },
-  {
-    step: "02",
-    title: "Readiness",
-    description:
-      "Validasi kesiapan produk, kapasitas produksi, legalitas, pricing, dokumen, dan operasional bisnis.",
-    lessons: ["Product Readiness", "Pricing", "Compliance"],
-  },
-  {
-    step: "03",
-    title: "Market Research",
-    description:
-      "Pelajari cara memilih negara tujuan, menganalisis demand, membaca kompetitor, dan memahami buyer profile.",
-    lessons: ["Target Market", "Demand Analysis", "Buyer Persona"],
-  },
-  {
-    step: "04",
-    title: "Buyer & Execution",
-    description:
-      "Bangun strategi komunikasi buyer, siapkan dokumen, negosiasi, pengiriman, dan tindak lanjut penjualan.",
-    lessons: ["Buyer Matching", "Documentation", "Logistics"],
+    duration: "11 jam",
+    modules: "16 modul",
+    type: "Growth",
   },
 ]
 
@@ -185,16 +311,21 @@ const webinars = [
 ]
 
 const outcomes = [
-  "Understand export fundamentals and international trade workflow",
-  "Know how to prepare export documents and product readiness",
-  "Learn how to research target markets and buyer opportunities",
-  "Build confidence to communicate with potential global buyers",
-  "Get a clearer roadmap from local selling to international sales",
+  "Memahami alur dasar ekspor dan istilah perdagangan internasional.",
+  "Mengetahui dokumen penting dan kesiapan produk sebelum ekspor.",
+  "Mampu membaca peluang negara tujuan dan kebutuhan buyer.",
+  "Lebih percaya diri menyusun harga, penawaran, dan komunikasi buyer.",
+  "Punya roadmap lebih jelas dari bisnis lokal menuju pasar internasional.",
 ]
 
 export default function ExportAcademyPage() {
   return (
     <div className="min-h-screen bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <Header />
 
       <main>
@@ -218,28 +349,31 @@ export default function ExportAcademyPage() {
                   INEXPORT Academy
                 </Badge>
 
-                <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:mx-0 lg:text-6xl font-heading text-balance">
-                  Belajar Ekspor Online dari Nol sampai{" "}
-                  <span className="gradient-primary-text">Siap Go Global</span>
+                <h1 className="mx-auto max-w-4xl font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:mx-0 lg:text-6xl">
+                  Belajar ekspor dari nol sampai{" "}
+                  <span className="gradient-primary-text">
+                    siap masuk pasar global
+                  </span>
                 </h1>
 
-                <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg lg:mx-0 text-pretty">
-                  INEXPORT Academy adalah pusat pembelajaran ekspor digital yang
-                  menggabungkan online course, webinar, live class, mentor session,
-                  template dokumen, dan roadmap praktis untuk membantu UMKM dan
-                  bisnis Indonesia masuk ke pasar global.
+                <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg lg:mx-0">
+                  INEXPORT Academy membantu UMKM, eksportir pemula, dan bisnis
+                  Indonesia memahami ekspor secara bertahap: mulai dari dasar,
+                  kesiapan produk, dokumen, riset pasar, buyer, hingga logistik.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                  {["Online Course", "Live Webinar", "Export Certificate"].map((item) => (
-                    <div
-                      key={item}
-                      className="inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-xl"
-                    >
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#BC1824]" />
-                      {item}
-                    </div>
-                  ))}
+                  {["Modul Bertahap", "Live Class", "Template Praktis"].map(
+                    (item) => (
+                      <div
+                        key={item}
+                        className="inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-xl"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#BC1824]" />
+                        {item}
+                      </div>
+                    ),
+                  )}
                 </div>
 
                 <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
@@ -253,7 +387,7 @@ export default function ExportAcademyPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Start Learning Now
+                      Mulai Belajar
                       <ExternalLink className="ml-2 h-4 w-4" />
                     </a>
                   </Button>
@@ -264,92 +398,57 @@ export default function ExportAcademyPage() {
                     className="h-12 rounded-full bg-background/70 px-6 font-semibold shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5"
                     asChild
                   >
-                    <Link href="#course-catalog">
-                      Explore Courses
+                    <Link href="#learning-path">
+                      Lihat Roadmap
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
                 </div>
               </div>
 
-              {/* Hero Visual */}
               <div className="relative lg:col-span-6">
                 <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-[#BC1824]/15 via-[#FFA628]/10 to-transparent blur-3xl" />
 
-                <div className="relative overflow-hidden rounded-[2rem] border bg-background/80 p-4 shadow-2xl shadow-black/10 backdrop-blur-xl">
-                  <div className="mb-4 flex items-center justify-between rounded-2xl border bg-muted/40 px-4 py-3">
-                    <div className="flex items-center gap-2">
-                      <span className="h-3 w-3 rounded-full bg-[#E86C6C]" />
-                      <span className="h-3 w-3 rounded-full bg-[#FFA628]" />
-                      <span className="h-3 w-3 rounded-full bg-emerald-400" />
+                <div className="relative overflow-hidden rounded-[2.25rem] border bg-background/80 p-4 shadow-2xl shadow-black/10 backdrop-blur-xl">
+                  <div className="relative overflow-hidden rounded-[1.75rem]">
+                    <div className="relative h-[420px] w-full">
+                      <Image
+                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&h=900&fit=crop"
+                        alt="Peserta belajar ekspor bersama INEXPORT Academy"
+                        fill
+                        priority
+                        className="object-cover"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                     </div>
 
-                    <div className="hidden rounded-full bg-background/80 px-4 py-1.5 text-xs font-medium text-muted-foreground sm:block">
-                      academy.inexport.id
-                    </div>
-
-                    <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-                      Learning
-                    </div>
-                  </div>
-
-                  <div className="relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#BC1824] via-[#D9362E] to-[#FFA628] p-7 text-white sm:p-8">
-                    <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
-                    <div className="absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-
-                    <div className="relative">
-                      <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white/80 ring-1 ring-white/15">
-                        <PlayCircle className="h-3.5 w-3.5" />
-                        Online Learning Dashboard
+                    <div className="absolute left-5 right-5 top-5 flex items-center justify-between gap-3">
+                      <div className="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/15 backdrop-blur-md">
+                        Export Learning Path
                       </div>
 
-                      <h2 className="max-w-md text-3xl font-bold tracking-tight font-heading">
-                        Learn export through video lessons, webinars, and expert guidance.
+                      <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white ring-1 ring-white/15 backdrop-blur-md">
+                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
+                        Guided
+                      </div>
+                    </div>
+
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white/85 ring-1 ring-white/15 backdrop-blur-md">
+                        <PlayCircle className="h-3.5 w-3.5 text-[#FFA628]" />
+                        Video lesson, webinar, template, dan checklist
+                      </div>
+
+                      <h2 className="max-w-xl font-heading text-2xl font-bold text-white">
+                        Belajar ekspor tidak harus langsung rumit. Mulai dari
+                        fondasi, lalu naik level secara bertahap.
                       </h2>
 
-                      <div className="mt-8 overflow-hidden rounded-2xl bg-white/12 ring-1 ring-white/15 backdrop-blur">
-                        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-                          <div>
-                            <p className="text-sm font-semibold">
-                              Export Fundamental Class
-                            </p>
-                            <p className="mt-1 text-xs text-white/60">
-                              Module 04: Finding Global Buyers
-                            </p>
-                          </div>
-                          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#BC1824]">
-                            <PlayCircle className="h-5 w-5" />
-                          </div>
-                        </div>
-
-                        <div className="grid gap-3 p-4 sm:grid-cols-3">
-                          <MiniStat value="12" label="Modules" />
-                          <MiniStat value="8h" label="Duration" />
-                          <MiniStat value="Cert" label="Included" />
-                        </div>
-                      </div>
-
-                      <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                        <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
-                          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
-                            <Video className="h-5 w-5" />
-                          </div>
-                          <p className="text-sm font-semibold">Live Webinar</p>
-                          <p className="mt-1 text-xs text-white/65">
-                            Monthly export learning session
-                          </p>
-                        </div>
-
-                        <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
-                          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
-                            <GraduationCap className="h-5 w-5" />
-                          </div>
-                          <p className="text-sm font-semibold">Guided Path</p>
-                          <p className="mt-1 text-xs text-white/65">
-                            From beginner to export-ready
-                          </p>
-                        </div>
+                      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                        <MiniStat value="01" label="Foundation" />
+                        <MiniStat value="02" label="Readiness" />
+                        <MiniStat value="03" label="Buyer" />
                       </div>
                     </div>
                   </div>
@@ -361,9 +460,11 @@ export default function ExportAcademyPage() {
                       <Award className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold">Certificate Ready</p>
+                      <p className="text-sm font-semibold">
+                        Roadmap belajar terarah
+                      </p>
                       <p className="text-xs text-muted-foreground">
-                        Complete course and assessment
+                        Dari pemula sampai export-ready
                       </p>
                     </div>
                   </div>
@@ -371,17 +472,18 @@ export default function ExportAcademyPage() {
               </div>
             </div>
 
-            {/* Stats */}
             <div className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {academyStats.map((stat) => (
                 <div
                   key={stat.label}
                   className="rounded-2xl border bg-background/75 p-5 text-center shadow-sm backdrop-blur-xl"
                 >
-                  <p className="text-3xl font-bold gradient-primary-text font-heading">
+                  <p className="gradient-primary-text font-heading text-3xl font-bold">
                     {stat.value}
                   </p>
-                  <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {stat.label}
+                  </p>
                 </div>
               ))}
             </div>
@@ -389,12 +491,12 @@ export default function ExportAcademyPage() {
         </section>
 
         {/* LEARNING FORMAT */}
-        <section className="relative overflow-hidden py-16 sm:py-24 bg-background">
+        <section className="relative overflow-hidden bg-background py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <SectionHeading
               badge="Learning Experience"
-              title="Belajar Ekspor dengan Format yang Lebih Fleksibel"
-              description="Tidak hanya kursus biasa. INEXPORT Academy dirancang seperti ekosistem belajar digital dengan video, webinar, mentor, template, dan assessment."
+              title="Format belajar yang fleksibel dan praktis"
+              description="Academy ini dirancang bukan sekadar kumpulan video, tetapi alur belajar yang membantu peserta memahami ekspor lewat materi, praktik, live class, dan template."
             />
 
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -405,10 +507,10 @@ export default function ExportAcademyPage() {
           </div>
         </section>
 
-        {/* COURSE CATALOG */}
+        {/* LEARNING PATH */}
         <section
-          id="course-catalog"
-          className="relative overflow-hidden py-16 sm:py-24 bg-muted/30"
+          id="learning-path"
+          className="relative overflow-hidden bg-muted/30 py-16 sm:py-24"
         >
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute -right-24 top-24 h-96 w-96 rounded-full bg-[#FFA628]/15 blur-3xl" />
@@ -417,49 +519,33 @@ export default function ExportAcademyPage() {
           </div>
 
           <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
-            <SectionHeading
-              badge="Course Catalog"
-              title="Program Pembelajaran Ekspor yang Lebih Terstruktur"
-              description="Pilih kelas sesuai kebutuhan bisnis: mulai dari dasar ekspor, dokumen, riset pasar, pencarian buyer, hingga strategi scaling."
-            />
-
-            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {courses.map((course) => (
-                <CourseCard key={course.title} {...course} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* LEARNING PATH */}
-        <section className="relative overflow-hidden py-16 sm:py-24 bg-background">
-          <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
               <div className="lg:sticky lg:top-28 lg:col-span-5">
                 <SectionHeading
                   badge="Learning Path"
-                  title="Roadmap Belajar dari Pemula sampai Siap Ekspor"
-                  description="Academy ini dibuat bukan sekadar kumpulan video, tapi alur pembelajaran yang membantu kamu naik level secara bertahap."
+                  title="Roadmap belajar dari pemula sampai siap ekspor"
+                  description="Setiap tahap membantu peserta memahami konsep, membangun kesiapan, membaca peluang pasar, dan mengeksekusi proses ekspor dengan lebih percaya diri."
                   centered={false}
                 />
 
                 <div className="mt-8 rounded-[2rem] border bg-foreground p-6 text-background shadow-xl">
                   <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-background/10 ring-1 ring-background/15">
-                    <Target className="h-6 w-6" />
+                    <Target className="h-6 w-6 text-[#FFA628]" />
                   </div>
-                  <h3 className="text-2xl font-semibold tracking-tight font-heading">
+                  <h3 className="font-heading text-2xl font-semibold tracking-tight">
                     Learn. Validate. Connect. Export.
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-background/65">
-                    Setiap tahap membantu peserta memahami konsep, mempersiapkan bisnis,
-                    membaca peluang pasar, dan mengeksekusi proses ekspor dengan lebih percaya diri.
+                    Peserta tidak hanya belajar teori, tetapi diarahkan untuk
+                    memahami kesiapan bisnis dan langkah nyata menuju pasar
+                    global.
                   </p>
                 </div>
               </div>
 
               <div className="lg:col-span-7">
                 <div className="relative">
-                  <div className="absolute left-6 top-6 bottom-6 w-px bg-gradient-to-b from-[#BC1824] via-[#FFA628] to-[#BC1824]/20" />
+                  <div className="absolute bottom-6 left-6 top-6 w-px bg-gradient-to-b from-[#BC1824] via-[#FFA628] to-[#BC1824]/20" />
 
                   <div className="space-y-6">
                     {learningPath.map((item) => (
@@ -471,9 +557,10 @@ export default function ExportAcademyPage() {
                         </div>
 
                         <div className="rounded-[1.75rem] border bg-background p-6 shadow-sm">
-                          <h3 className="text-xl font-semibold text-foreground font-heading">
+                          <h3 className="font-heading text-xl font-semibold text-foreground">
                             {item.title}
                           </h3>
+
                           <p className="mt-3 text-sm leading-7 text-muted-foreground">
                             {item.description}
                           </p>
@@ -498,52 +585,94 @@ export default function ExportAcademyPage() {
           </div>
         </section>
 
-        {/* WEBINAR */}
-        <section className="relative overflow-hidden py-16 sm:py-24 bg-muted/30">
+        {/* COURSE CATALOG */}
+        <section
+          id="course-catalog"
+          className="relative overflow-hidden bg-background py-16 sm:py-24"
+        >
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <SectionHeading
-              badge="Webinar & Live Class"
-              title="Ikuti Webinar Ekspor dan Sesi Live Bersama Praktisi"
-              description="Selain course mandiri, peserta juga bisa belajar melalui webinar, live masterclass, dan sesi diskusi bersama mentor."
+              badge="Course Catalog"
+              title="Program pembelajaran ekspor yang lebih terstruktur"
+              description="Pilih kelas sesuai kebutuhan bisnis: mulai dari dasar ekspor, dokumen, riset pasar, pencarian buyer, logistik, hingga strategi scaling."
             />
 
-            <div className="mt-12 grid gap-6 lg:grid-cols-3">
-              {webinars.map((item) => (
-                <div
-                  key={item.title}
-                  className="border-t border-[#BC1824]/25 bg-background px-1 pt-6"
-                >
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#BC1824]/10 px-3 py-1.5 text-xs font-semibold text-[#BC1824]">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {item.date}
-                  </div>
-
-                  <h3 className="text-xl font-semibold text-foreground font-heading">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                    {item.description}
-                  </p>
-
-                  <div className="mt-5 inline-flex rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-                    {item.tag}
-                  </div>
-                </div>
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {courses.map((course) => (
+                <CourseCard key={course.title} {...course} />
               ))}
             </div>
           </div>
         </section>
 
+        {/* WEBINAR */}
+        <section className="relative overflow-hidden bg-muted/30 py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 lg:px-8">
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-5">
+                <SectionHeading
+                  badge="Webinar & Live Class"
+                  title="Belajar langsung dari sesi live dan studi kasus"
+                  description="Selain modul mandiri, peserta dapat mengikuti webinar, masterclass, dan sesi diskusi untuk memahami praktik ekspor lebih dekat."
+                  centered={false}
+                />
+
+                <div className="mt-8 overflow-hidden rounded-[2rem] border shadow-xl">
+                  <div className="relative h-[320px] w-full">
+                    <Image
+                      src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&h=700&fit=crop"
+                      alt="Webinar dan live class ekspor INEXPORT Academy"
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  </div>
+
+                  <div className="absolute" />
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <div className="grid gap-5">
+                  {webinars.map((item) => (
+                    <div
+                      key={item.title}
+                      className="rounded-[1.75rem] border bg-background p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BC1824]/30 hover:shadow-xl"
+                    >
+                      <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#BC1824]/10 px-3 py-1.5 text-xs font-semibold text-[#BC1824]">
+                        <Calendar className="h-3.5 w-3.5" />
+                        {item.date}
+                      </div>
+
+                      <h3 className="font-heading text-xl font-semibold text-foreground">
+                        {item.title}
+                      </h3>
+
+                      <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                        {item.description}
+                      </p>
+
+                      <div className="mt-5 inline-flex rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                        {item.tag}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* OUTCOMES */}
-        <section className="relative overflow-hidden py-16 sm:py-24 bg-background">
+        <section className="relative overflow-hidden bg-background py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-5">
                 <SectionHeading
                   badge="Learning Outcomes"
-                  title="Apa yang Akan Kamu Kuasai?"
-                  description="Setelah mengikuti academy, peserta diharapkan punya pemahaman dan arah yang lebih jelas untuk memulai ekspor."
+                  title="Apa yang akan peserta kuasai?"
+                  description="Setelah mengikuti academy, peserta diharapkan punya pemahaman dan arah yang lebih jelas untuk mulai menyiapkan ekspor."
                   centered={false}
                 />
               </div>
@@ -583,9 +712,9 @@ export default function ExportAcademyPage() {
         </section>
 
         <CTASection
-          title="Start Learning Export with INEXPORT Academy"
-          subtitle="Bangun pemahaman ekspor dari dasar, ikuti webinar, pelajari dokumen, validasi market, dan siapkan bisnismu menuju pasar global."
-          primaryAction={{ label: "Start Learning", href: "/export-academy" }}
+          title="Mulai belajar ekspor bersama INEXPORT Academy"
+          subtitle="Bangun pemahaman ekspor dari dasar, pelajari dokumen, validasi market, dan siapkan bisnismu menuju pasar global."
+          primaryAction={{ label: "Start Learning", href: "https://app.inexport.id" }}
           secondaryAction={{ label: "Book Consultation", href: "/contact" }}
           showAppButton={true}
         />
@@ -596,16 +725,10 @@ export default function ExportAcademyPage() {
   )
 }
 
-function MiniStat({
-  value,
-  label,
-}: {
-  value: string
-  label: string
-}) {
+function MiniStat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
-      <p className="text-xl font-bold text-white">{value}</p>
+    <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur-md">
+      <p className="font-heading text-xl font-bold text-white">{value}</p>
       <p className="mt-1 text-xs text-white/65">{label}</p>
     </div>
   )
@@ -621,18 +744,22 @@ function FeatureBlock({
   description: string
 }) {
   return (
-    <div className="border-t border-[#BC1824]/25 bg-background px-1 pt-6">
-      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#BC1824]/10 text-[#BC1824]">
-        <Icon className="h-6 w-6" />
+    <div className="group relative overflow-hidden rounded-[1.75rem] border bg-background p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#BC1824]/30 hover:shadow-xl">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#BC1824]/8 via-transparent to-[#FFA628]/8 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+      <div className="relative">
+        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#BC1824]/10 text-[#BC1824] ring-1 ring-[#BC1824]/10">
+          <Icon className="h-6 w-6" />
+        </div>
+
+        <h3 className="font-heading text-lg font-semibold text-foreground">
+          {title}
+        </h3>
+
+        <p className="mt-3 text-sm leading-7 text-muted-foreground">
+          {description}
+        </p>
       </div>
-
-      <h3 className="text-lg font-semibold text-foreground font-heading">
-        {title}
-      </h3>
-
-      <p className="mt-3 text-sm leading-7 text-muted-foreground">
-        {description}
-      </p>
     </div>
   )
 }
@@ -669,7 +796,7 @@ function CourseCard({
           </span>
         </div>
 
-        <h3 className="text-xl font-semibold tracking-tight text-foreground font-heading">
+        <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">
           {title}
         </h3>
 
