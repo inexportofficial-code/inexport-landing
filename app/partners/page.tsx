@@ -27,36 +27,141 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
-  title: "Mitra INEXPORT | Kolaborasi Ekspor untuk Bisnis Indonesia",
+  metadataBase: new URL("https://inexport.id"),
+  title: "Mitra INEXPORT | Kolaborasi Ekspor, Logistik, Kampus & Komunitas",
   description:
-    "Bergabunglah sebagai mitra INEXPORT — logistik, universitas, komunitas bisnis, teknologi, dan mentor ekspor untuk membangun ekosistem ekspor digital Indonesia.",
+    "Bergabung sebagai mitra INEXPORT untuk membangun ekosistem ekspor Indonesia bersama komunitas bisnis, kampus, mentor, mitra logistik, dan partner teknologi.",
+  keywords: [
+    "mitra INEXPORT",
+    "mitra ekspor Indonesia",
+    "kolaborasi ekspor",
+    "partner logistik ekspor",
+    "komunitas ekspor UMKM",
+    "kampus ekspor",
+    "mentor ekspor",
+    "ekosistem ekspor digital",
+    "pelatihan ekspor Indonesia",
+    "business matching ekspor",
+  ],
+  authors: [{ name: "INEXPORT" }],
+  creator: "INEXPORT",
+  publisher: "INEXPORT",
   alternates: {
-    canonical: "https://inexport.id/partners",
+    canonical: "/partners",
   },
   openGraph: {
     title: "Mitra INEXPORT | Kolaborasi Ekspor untuk Bisnis Indonesia",
     description:
-      "Bergabung sebagai mitra strategis INEXPORT dan bantu lebih banyak bisnis Indonesia masuk ke pasar global.",
+      "Bangun ekosistem ekspor Indonesia bersama INEXPORT melalui kolaborasi komunitas bisnis, kampus, mentor, logistik, dan teknologi.",
     url: "https://inexport.id/partners",
     siteName: "INEXPORT",
     locale: "id_ID",
     type: "website",
+    images: [
+      {
+        url: "https://inexport.id/logo-inexport.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Mitra INEXPORT",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mitra INEXPORT | Kolaborasi Ekspor Indonesia",
+    description:
+      "Bergabung sebagai mitra INEXPORT dan bantu bisnis Indonesia lebih siap masuk pasar global.",
+    images: ["https://inexport.id/logo-inexport.jpeg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
 }
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Mitra INEXPORT",
-  url: "https://inexport.id/partners",
-  description:
-    "Halaman kemitraan INEXPORT untuk logistik, universitas, komunitas, teknologi, dan mentor ekspor.",
-  isPartOf: {
-    "@type": "WebSite",
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
     name: "INEXPORT",
     url: "https://inexport.id",
+    logo: "https://inexport.id/logo-inexport.jpeg",
   },
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Mitra INEXPORT",
+    url: "https://inexport.id/partners",
+    headline: "Mitra INEXPORT | Kolaborasi Ekspor untuk Bisnis Indonesia",
+    description:
+      "Halaman kemitraan INEXPORT untuk logistik, universitas, komunitas bisnis, teknologi, mentor, dan ekosistem pendukung ekspor Indonesia.",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "INEXPORT",
+      url: "https://inexport.id",
+    },
+    about: {
+      "@type": "Thing",
+      name: "Kemitraan ekspor digital Indonesia",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://inexport.id",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Mitra",
+        item: "https://inexport.id/partners",
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Mitra INEXPORT",
+    itemListElement: [
+      {
+        "@type": "Organization",
+        position: 1,
+        name: "Okoce",
+        description: "Komunitas bisnis mitra INEXPORT.",
+      },
+      {
+        "@type": "Organization",
+        position: 2,
+        name: "Rajutarle",
+        description: "Komunitas dagang mitra INEXPORT.",
+      },
+      {
+        "@type": "Organization",
+        position: 3,
+        name: "Tartaruga",
+        description: "Mitra logistik INEXPORT.",
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        position: 4,
+        name: "Universitas Trisakti",
+        description: "Mitra akademik INEXPORT.",
+      },
+    ],
+  },
+]
 
 type PartnerLogo = {
   name: string
@@ -251,7 +356,6 @@ export default function PartnersPage() {
       <Header />
 
       <main>
-        {/* HERO */}
         <section className="relative overflow-hidden bg-gradient-to-b from-background via-background to-muted/30 py-16 sm:py-24">
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute left-1/2 top-[-180px] h-[620px] w-[620px] -translate-x-1/2 rounded-full bg-[#BC1824]/10 blur-3xl" />
@@ -287,17 +391,15 @@ export default function PartnersPage() {
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                  {["Logistik", "Akademik", "Komunitas", "Mentor"].map(
-                    (item) => (
-                      <div
-                        key={item}
-                        className="inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-xl"
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#BC1824]" />
-                        Mitra {item}
-                      </div>
-                    ),
-                  )}
+                  {["Logistik", "Akademik", "Komunitas", "Mentor"].map((item) => (
+                    <div
+                      key={item}
+                      className="inline-flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-xl"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#BC1824]" />
+                      Mitra {item}
+                    </div>
+                  ))}
                 </div>
 
                 <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
@@ -360,24 +462,21 @@ export default function PartnersPage() {
                     </p>
 
                     <div className="mt-8 grid grid-cols-2 gap-3">
-                      {[
-                        "Academy",
-                        "Logistics",
-                        "Community",
-                        "Technology",
-                      ].map((item) => (
-                        <div
-                          key={item}
-                          className="rounded-2xl bg-background/10 p-4 ring-1 ring-background/15"
-                        >
-                          <p className="font-heading text-sm font-semibold">
-                            {item}
-                          </p>
-                          <p className="mt-1 text-xs text-background/60">
-                            Partner ecosystem
-                          </p>
-                        </div>
-                      ))}
+                      {["Academy", "Logistics", "Community", "Technology"].map(
+                        (item) => (
+                          <div
+                            key={item}
+                            className="rounded-2xl bg-background/10 p-4 ring-1 ring-background/15"
+                          >
+                            <p className="font-heading text-sm font-semibold">
+                              {item}
+                            </p>
+                            <p className="mt-1 text-xs text-background/60">
+                              Partner ecosystem
+                            </p>
+                          </div>
+                        ),
+                      )}
                     </div>
                   </div>
                 </div>
@@ -407,7 +506,6 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* LOGO MITRA */}
         <section className="relative overflow-hidden bg-background py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
@@ -458,7 +556,6 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* KATEGORI MITRA */}
         <section
           id="partner-network"
           className="relative overflow-hidden bg-muted/30 py-16 sm:py-24"
@@ -513,7 +610,6 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* BENEFIT */}
         <section
           id="become-partner"
           className="relative overflow-hidden bg-background py-16 sm:py-24"
@@ -581,7 +677,6 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* PROCESS */}
         <section className="relative overflow-hidden bg-muted/30 py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
