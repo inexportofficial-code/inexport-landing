@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { ArticleCard } from "@/components/articles/article-card"
-import { Breadcrumbs } from "@/components/breadcrumbs"
 import { ContentSection } from "@/components/content-section"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
@@ -35,11 +34,11 @@ export default async function InsightPage() {
       <Header />
       <main>
         <StructuredData data={jsonLd} />
-        <Breadcrumbs items={[{ label: "Insight & Berita" }]} />
         <PageHero
           eyebrow="Knowledge Hub"
           title="Insight, panduan, dan berita untuk langkah ekspor yang lebih terarah."
           description="Konten INEXPORT menghubungkan pembelajaran dengan tindakan—dari kesiapan bisnis, sourcing, RFQ, hingga pengelolaan progres deal."
+          image={{ src: "/images/export/03-kapal-kargo-internasional.webp", alt: "Kapal kargo membawa perdagangan menuju pasar global", label: "Ideas for globally ready businesses" }}
         />
         <ContentSection
           eyebrow="Terbaru"

@@ -45,7 +45,7 @@ export function GoogleTranslate() {
 
   useEffect(() => {
     // Baca cookie saat mount
-    setActiveLang(getActiveLangFromCookie())
+    const languageTimer = window.setTimeout(() => setActiveLang(getActiveLangFromCookie()), 0)
 
     // Init Google Translate
     window.googleTranslateElementInit = () => {
@@ -68,6 +68,8 @@ export function GoogleTranslate() {
       script.async = true
       document.body.appendChild(script)
     }
+
+    return () => window.clearTimeout(languageTimer)
   }, [])
 
   const changeLanguage = (lang: "id" | "en") => {

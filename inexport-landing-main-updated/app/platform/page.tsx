@@ -13,7 +13,6 @@ import {
   ShieldCheck,
 } from "lucide-react"
 
-import { Breadcrumbs } from "@/components/breadcrumbs"
 import { ContentSection } from "@/components/content-section"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
@@ -22,7 +21,6 @@ import { PageHero } from "@/components/page-hero"
 import { CorePillarCard } from "@/components/platform/core-pillar-card"
 import { HowItWorks } from "@/components/platform/how-it-works"
 import { PlatformPreview } from "@/components/platform/platform-preview"
-import { ProductVisual } from "@/components/platform/product-visual"
 import { RoleJourneyTabs } from "@/components/platform/role-journey-tabs"
 import { StructuredData } from "@/components/structured-data"
 import { Button } from "@/components/ui/button"
@@ -74,12 +72,11 @@ export default function PlatformPage() {
       <StructuredData data={jsonLd} />
       <Header />
       <main>
-        <Breadcrumbs items={[{ label: "Platform" }]} />
         <PageHero
           eyebrow="INEXPORT Digital Platform"
           title="Satu Platform untuk Kesiapan, Sourcing, dan Deal Ekspor"
           description="Kelola perjalanan supplier dan buyer mulai dari kesiapan bisnis, product discovery, kebutuhan sourcing, RFQ, komunikasi, dokumen, hingga progres ekspor."
-          aside={<ProductVisual compact />}
+          image={{ src: "/images/export/17-tracking-logistik-global.webp", alt: "Tim memantau progres logistik dan perdagangan global", label: "Connected deal & export visibility" }}
           actions={
             <>
               <Button size="lg" className="gradient-primary h-12 rounded-full border-0 px-7 text-white" asChild><a href="https://app.inexport.id" target="_blank" rel="noopener noreferrer">Buka Platform <ExternalLink className="ml-2 h-4 w-4" /></a></Button>

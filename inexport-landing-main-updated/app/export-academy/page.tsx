@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, Award, BookOpen, CheckCircle2, FileText, GraduationCap, MessageCircle, PlayCircle, Video } from "lucide-react"
 
-import { Breadcrumbs } from "@/components/breadcrumbs"
 import { ContentSection } from "@/components/content-section"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
@@ -29,8 +28,8 @@ const formats = [
 ]
 
 export default function AcademyPage() {
-  return <div className="min-h-screen bg-background"><StructuredData data={jsonLd} /><Header /><main><Breadcrumbs items={[{ label: "Export Academy" }]} />
-    <PageHero eyebrow="Export Readiness Support" title="Belajar Ekspor untuk Memperkuat Kesiapan Bisnis dan Produk" description="INEXPORT Academy menyediakan course, webinar, resource, assessment, dan konsultasi mentor untuk membantu supplier memahami tindakan praktis yang dibutuhkan dalam perjalanan ekspor." actions={<><Button size="lg" className="gradient-primary h-12 rounded-full border-0 px-7 text-white" asChild><a href="https://app.inexport.id/education-mentor" target="_blank" rel="noopener noreferrer">Buka INEXPORT Academy <ArrowRight className="ml-2 h-4 w-4" /></a></Button><Button size="lg" variant="outline" className="h-12 rounded-full px-7" asChild><Link href="#learning-actions">Lihat Contoh Topik</Link></Button></>} />
+  return <div className="min-h-screen bg-background"><StructuredData data={jsonLd} /><Header /><main>
+    <PageHero eyebrow="Export Readiness Support" title="Belajar Ekspor untuk Memperkuat Kesiapan Bisnis dan Produk" description="INEXPORT Academy menyediakan course, webinar, resource, assessment, dan konsultasi mentor untuk membantu supplier memahami tindakan praktis yang dibutuhkan dalam perjalanan ekspor." image={{ src: "/images/export/09-quality-control-produk.webp", alt: "Quality control produk untuk kesiapan ekspor", label: "Learn. Improve. Become export-ready." }} actions={<><Button size="lg" className="gradient-primary h-12 rounded-full border-0 px-7 text-white" asChild><a href="https://app.inexport.id/education-mentor" target="_blank" rel="noopener noreferrer">Buka INEXPORT Academy <ArrowRight className="ml-2 h-4 w-4" /></a></Button><Button size="lg" variant="outline" className="h-12 rounded-full px-7" asChild><Link href="#learning-actions">Lihat Contoh Topik</Link></Button></>} />
     <ContentSection eyebrow="Academy inside Readiness" title="Pembelajaran yang terhubung dengan tindakan praktis" description="Academy diposisikan sebagai bagian dari Export Readiness, bukan produk terpisah. Materi membantu pengguna memperbaiki area kesiapan yang masih lemah." className="bg-muted/25"><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{formats.map((item) => { const Icon = item.icon; return <div key={item.title} className="rounded-[1.6rem] border bg-card p-5 shadow-sm"><Icon className="h-6 w-6 text-[#BC1824] dark:text-[#ff646d]" /><h3 className="mt-5 text-lg font-bold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p></div> })}</div></ContentSection>
     <ContentSection id="learning-actions" eyebrow="Contoh Topik Pembelajaran" title="Dari pengetahuan menjadi perbaikan bisnis" description="Topik berikut adalah contoh area pembelajaran, bukan klaim jumlah course atau jadwal yang belum tersedia."><div className="grid gap-4 lg:grid-cols-2">{[
       ["Business & Product Readiness", "Memperbaiki profil bisnis, kapasitas, product information, dan kesiapan operasional."],

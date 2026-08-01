@@ -10,10 +10,7 @@ import {
   ExternalLink,
   GraduationCap,
   Handshake,
-  Home,
-  Info,
   Layers3,
-  Library,
   Menu,
   X,
 } from "lucide-react"
@@ -23,14 +20,11 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 
 const navigation = [
-  { name: "Home", shortName: "Home", href: "/", icon: Home },
   { name: "Platform", shortName: "Platform", href: "/platform", icon: Layers3 },
   { name: "Export Academy", shortName: "Academy", href: "/export-academy", icon: GraduationCap },
   { name: "Export Services", shortName: "Services", href: "/export-services", icon: BriefcaseBusiness },
-  { name: "Resources", shortName: "Resources", href: "/resources", icon: Library },
   { name: "Insight & Berita", shortName: "Insight", href: "/insight", icon: BookOpenText },
   { name: "Partners", shortName: "Partners", href: "/partners", icon: Handshake },
-  { name: "About Us", shortName: "About", href: "/about-us", icon: Info },
 ]
 
 export function Header() {
@@ -41,36 +35,36 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/85 backdrop-blur-2xl">
-      <nav className="mx-auto flex min-h-[84px] max-w-[1840px] items-center justify-between gap-4 px-4 py-4 sm:px-7 xl:px-8 2xl:px-12">
+      <nav className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="group flex shrink-0 items-center gap-3" onClick={() => setMobileMenuOpen(false)}>
-          <div className="relative h-11 w-[145px] shrink-0 transition-transform duration-300 group-hover:scale-[1.02] sm:w-[165px]">
-            <Image src="/inexportlogo.png" alt="INEXPORT" fill className="object-contain" sizes="165px" priority />
+          <div className="relative h-10 w-[142px] shrink-0 transition-transform duration-300 group-hover:scale-[1.02] sm:w-[158px]">
+            <Image src="/inexportlogo.png" alt="INEXPORT — Dari Nusantara untuk Dunia" fill className="object-contain object-left" sizes="158px" priority />
           </div>
-          <span className="hidden border-l border-border pl-3 text-[10px] font-bold uppercase leading-4 tracking-[0.16em] text-muted-foreground 2xl:block">
+          <span className="hidden border-l border-border pl-3 text-[9px] font-bold uppercase leading-4 tracking-[0.16em] text-muted-foreground 2xl:block">
             From Local<br />to Global
           </span>
         </Link>
 
-        <div className="hidden flex-1 items-center justify-center xl:flex">
-          <div className="flex items-center gap-0.5 rounded-full border bg-background/75 p-1.5 shadow-sm backdrop-blur-xl">
+        <div className="hidden flex-1 items-center justify-center lg:flex">
+          <div className="flex items-center gap-0.5">
             {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[11px] font-semibold transition-all duration-300 2xl:px-3.5 2xl:text-[12px] ${
+                className={`whitespace-nowrap rounded-full px-3 py-2 text-[12px] font-semibold transition-all duration-300 xl:px-4 ${
                   isActiveLink(item.href)
                     ? "bg-[#BC1824] text-white shadow-md shadow-[#BC1824]/20"
                     : "text-foreground/65 hover:bg-muted hover:text-[#BC1824]"
                 }`}
               >
-                <span className="hidden 2xl:inline">{item.name}</span>
-                <span className="2xl:hidden">{item.shortName}</span>
+                <span className="hidden xl:inline">{item.name}</span>
+                <span className="xl:hidden">{item.shortName}</span>
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="hidden shrink-0 items-center gap-2 xl:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <ThemeToggle />
           <GoogleTranslate />
           <div className="mx-1 h-6 w-px bg-border/60" />
@@ -84,7 +78,7 @@ export function Header() {
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -100,7 +94,7 @@ export function Header() {
       </nav>
 
       {mobileMenuOpen ? (
-        <div id="mobile-navigation" className="border-t border-border/40 bg-background/96 px-4 pb-5 pt-3 shadow-2xl backdrop-blur-2xl xl:hidden">
+        <div id="mobile-navigation" className="border-t border-border/40 bg-background/96 px-4 pb-5 pt-3 shadow-2xl backdrop-blur-2xl lg:hidden">
           <div className="mx-auto max-w-7xl">
             <div className="mb-4 rounded-3xl bg-gradient-to-br from-[#BC1824] via-[#d9362e] to-[#FFA628] p-5 text-white shadow-lg">
               <p className="text-sm font-bold">INEXPORT Export Enablement Platform</p>

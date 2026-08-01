@@ -14,7 +14,11 @@ export const metadata: Metadata = {
   authors: [{ name: "INEXPORT" }],
   creator: "INEXPORT",
   publisher: "INEXPORT",
-  icons: { icon: "/favicon.svg", apple: "/apple-icon.png" },
+  icons: {
+    icon: [{ url: "/inexport-favicon.png?v=2", type: "image/png", sizes: "512x512" }],
+    shortcut: "/inexport-favicon.png?v=2",
+    apple: "/inexport-apple-icon.png?v=2",
+  },
   openGraph: { siteName: SITE_NAME, locale: "id_ID", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "INEXPORT — Dari Nusantara untuk Dunia" }] },
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 }

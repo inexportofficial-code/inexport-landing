@@ -1,6 +1,6 @@
 # INEXPORT Company Profile
 
-Company profile INEXPORT yang diperbarui berdasarkan brief konten: export readiness, sourcing & matchmaking, inquiry & negotiation, deal, documents, dan export progress dalam satu perjalanan.
+Company profile INEXPORT dengan struktur editorial yang lebih clean untuk audiens internasional. Positioning utama tetap berfokus pada export readiness, sourcing & matchmaking, serta deal progress dalam satu perjalanan.
 
 ## Halaman
 
@@ -41,10 +41,12 @@ Petunjuk lengkap ada di [CMS_SETUP.md](./CMS_SETUP.md). Ringkasnya:
 2. Tambahkan empat environment variable dari `.env.example`.
 3. Deploy ulang dan masuk melalui `/studio`.
 
-Service role key hanya digunakan pada server. Tanpa Supabase, website tetap menampilkan artikel contoh dan Studio berada dalam mode preview.
+Secret/service-role key hanya digunakan pada server. Source mendukung secret key Supabase terbaru dan legacy `service_role` sebagai fallback. Tanpa Supabase, website tetap menampilkan artikel contoh dan Studio berada dalam mode preview.
 
 ## Konten dan SEO
 
-- Metadata, canonical, Open Graph 1200×630, robots, sitemap, breadcrumb, serta schema Organization/WebPage/Article disediakan melalui App Router.
+- Logo dan favicon menggunakan identitas INEXPORT; ikon bawaan template sudah tidak digunakan.
+- Dua puluh aset visual ekspor tersedia di `public/images/export` dan digunakan secara kontekstual di halaman publik.
+- Metadata, canonical, Open Graph 1200×630, robots, sitemap, breadcrumb schema, serta schema Organization/WebPage/Article disediakan melalui App Router.
 - Preview interface menggunakan sample data, tanpa informasi akun atau transaksi pribadi.
 - Konten tidak mengklaim layanan logistik, customs clearance, jaminan buyer, guaranteed closing, atau fitur lain di luar ruang lingkup brief.

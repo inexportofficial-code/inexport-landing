@@ -67,7 +67,7 @@ Kesiapan ekspor bukan satu sertifikat atau satu skor. Kesiapan terbentuk dari in
 
 Tandai bagian yang belum siap, tentukan pemilik tindakan, dan perbarui informasi sebelum mengirim quotation. Di INEXPORT, langkah ini terhubung dengan Export Readiness dan rekomendasi pembelajaran.`,
     category: "Panduan",
-    cover_image: null,
+    cover_image: "/images/export/16-packaging-compliance.webp",
     author: "Tim INEXPORT",
     reviewer: null,
     tags: ["export readiness", "supplier", "checklist"],
@@ -99,7 +99,7 @@ Quotation menjelaskan harga, MOQ, lead time, terms, masa berlaku penawaran, dan 
 
 INEXPORT menggunakan RFQ Basket dan workspace negosiasi agar kebutuhan, penawaran, dan progres deal tidak terpisah.`,
     category: "Insight",
-    cover_image: null,
+    cover_image: "/images/export/08-meeting-buyer-global.webp",
     author: "Tim INEXPORT",
     reviewer: null,
     tags: ["RFQ", "quotation", "buyer sourcing"],
@@ -128,7 +128,7 @@ Course dan webinar menjadi berguna ketika pengetahuan diterapkan pada bisnis. Ka
 
 Progress belajar membantu pengguna mengetahui materi yang sudah diselesaikan, sementara readiness membantu melihat tindakan bisnis yang masih perlu dikerjakan.`,
     category: "Insight",
-    cover_image: null,
+    cover_image: "/images/export/07-dokumen-perdagangan.webp",
     author: "Tim INEXPORT",
     reviewer: null,
     tags: ["academy", "mentor", "readiness"],
@@ -141,19 +141,27 @@ Progress belajar membantu pengguna mengetahui materi yang sudah diselesaikan, se
 ]
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+const supabaseServerKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
 
 export function isCmsDatabaseConfigured() {
-  return Boolean(supabaseUrl && supabaseServiceKey)
+  return Boolean(supabaseUrl && supabaseServerKey)
 }
 
 function headers(): Record<string, string> {
-  if (!supabaseServiceKey) return {}
-  return {
-    apikey: supabaseServiceKey,
-    Authorization: `Bearer ${supabaseServiceKey}`,
+  if (!supabaseServerKey) return {}
+
+  const requestHeaders: Record<string, string> = {
+    apikey: supabaseServerKey,
     "Content-Type": "application/json",
   }
+
+  // Legacy service_role keys are JWTs and may be sent as Bearer tokens.
+  // New sb_secret_* keys must only be sent through the apikey header.
+  if (!supabaseServerKey.startsWith("sb_secret_")) {
+    requestHeaders.Authorization = `Bearer ${supabaseServerKey}`
+  }
+
+  return requestHeaders
 }
 
 async function queryArticles(query: string): Promise<Article[] | null> {
