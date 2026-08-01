@@ -1,0 +1,24 @@
+import type { Metadata } from "next"
+import { Analytics } from "@vercel/analytics/next"
+import Script from "next/script"
+import { ThemeProvider } from "next-themes"
+
+import { SITE_NAME, SITE_URL } from "@/lib/seo"
+import "./globals.css"
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: "INEXPORT — Dari Nusantara untuk Dunia", template: "%s | INEXPORT" },
+  description: "Platform export enablement yang menghubungkan readiness, sourcing B2B, negosiasi, dokumen, dan progres ekspor.",
+  applicationName: SITE_NAME,
+  authors: [{ name: "INEXPORT" }],
+  creator: "INEXPORT",
+  publisher: "INEXPORT",
+  icons: { icon: "/favicon.svg", apple: "/apple-icon.png" },
+  openGraph: { siteName: SITE_NAME, locale: "id_ID", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "INEXPORT — Dari Nusantara untuk Dunia" }] },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="id" suppressHydrationWarning><body className="font-sans antialiased"><ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>{children}{process.env.NODE_ENV === "production" ? <Analytics /> : null}</ThemeProvider><Script src="https://www.googletagmanager.com/gtag/js?id=G-3ZTBYS0210" strategy="afterInteractive" /><Script id="google-analytics" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3ZTBYS0210');`}</Script></body></html>
+}
