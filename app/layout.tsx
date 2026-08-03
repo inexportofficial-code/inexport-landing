@@ -6,6 +6,7 @@ import { ThemeProvider } from "next-themes"
 
 import { SITE_NAME, SITE_URL } from "@/lib/seo"
 import "./globals.css"
+import "./shared-platform-widgets.css"
 import "./site-chrome.css"
 
 const outfit = Outfit({
