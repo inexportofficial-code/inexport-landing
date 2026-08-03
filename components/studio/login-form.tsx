@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { LockKeyhole } from "lucide-react"
+import { ArrowRight, Eye, EyeOff, LockKeyhole, ShieldCheck } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -10,6 +10,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
   const [password, setPassword] = useState("")
   const [message, setMessage] = useState("")
   const [loading, setLoading] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
 
   async function login(event: React.FormEvent) {
     event.preventDefault()
@@ -27,15 +28,40 @@ export function LoginForm({ configured }: { configured: boolean }) {
   }
 
   return (
-    <form onSubmit={login} className="mx-auto mt-10 max-w-md rounded-[2rem] border bg-card p-7 shadow-xl">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#BC1824]/10 text-[#BC1824]"><LockKeyhole className="h-6 w-6" /></div>
-      <h2 className="mt-5 text-2xl font-bold">Masuk ke Content Studio</h2>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">Gunakan password admin untuk menulis, mengedit, dan menerbitkan artikel.</p>
-      {!configured ? <p className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-700 dark:text-amber-300">Tambahkan CMS_ADMIN_PASSWORD dan CMS_SESSION_SECRET di environment terlebih dahulu.</p> : null}
-      <label htmlFor="studio-password" className="mt-6 block text-sm font-semibold">Password</label>
-      <Input id="studio-password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 rounded-xl" required />
-      {message ? <p role="alert" className="mt-3 text-sm text-[#BC1824]">{message}</p> : null}
-      <Button type="submit" disabled={!configured || loading} className="gradient-primary mt-5 w-full rounded-xl border-0 text-white">{loading ? "Memeriksa…" : "Masuk"}</Button>
-    </form>
+    <section className="studio-login-shell">
+      <div className="studio-login-shell__story">
+        <span><ShieldCheck className="h-4 w-4" />Secure editorial access</span>
+        <h2>Publish with clarity, consistency, and control.</h2>
+        <p>Content Studio menyatukan penulisan, optimasi SEO, media, status publikasi, dan pengelolaan artikel.</p>
+        <div className="studio-login-shell__steps">
+          <div><b>01</b><span>Write</span></div>
+          <div><b>02</b><span>Optimize</span></div>
+          <div><b>03</b><span>Review</span></div>
+          <div><b>04</b><span>Publish</span></div>
+        </div>
+      </div>
+
+      <form onSubmit={login} className="studio-login-form">
+        <span className="studio-login-form__icon"><LockKeyhole className="h-6 w-6" /></span>
+        <p className="studio-login-form__kicker">Administrator access</p>
+        <h2>Masuk ke Content Studio</h2>
+        <p>Gunakan password admin untuk menulis, mengedit, dan menerbitkan artikel.</p>
+
+        {!configured ? <div className="studio-alert studio-alert--warning">Tambahkan CMS_ADMIN_PASSWORD dan CMS_SESSION_SECRET pada environment terlebih dahulu.</div> : null}
+
+        <label className="studio-login-form__field" htmlFor="studio-password">
+          <span>Password</span>
+          <div>
+            <Input id="studio-password" type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+            <button type="button" onClick={() => setShowPassword((current) => !current)} aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}>{showPassword ? <EyeOff /> : <Eye />}</button>
+          </div>
+        </label>
+
+        {message ? <p role="alert" className="studio-login-form__error">{message}</p> : null}
+        <Button type="submit" disabled={!configured || loading} className="studio-login-form__submit">
+          {loading ? "Memeriksa…" : "Masuk ke Studio"}<ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
+      </form>
+    </section>
   )
 }

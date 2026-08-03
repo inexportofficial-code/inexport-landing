@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo"
 export const metadata: Metadata = createPageMetadata({ title: "Contact", description: "Hubungi INEXPORT untuk konsultasi ekspor, kemitraan, media, atau bantuan penggunaan platform.", path: "/contact" })
 
 const contactItems = [
-  { icon: Mail, label: "Email", value: "inexport.official@gmail.com", href: "mailto:inexport.official@gmail.com" },
+  { icon: Mail, label: "Email", value: "contact@inexport.id", href: "mailto:contact@inexport.id" },
   { icon: Phone, label: "WhatsApp", value: "+62 813-8763-6261", href: "https://wa.me/6281387636261" },
   { icon: MapPin, label: "Lokasi", value: "Jakarta, Indonesia" },
 ]

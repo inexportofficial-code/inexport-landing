@@ -19,12 +19,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const article = await getArticleBySlug((await params).slug)
   if (!article) return createPageMetadata({ title: "Artikel tidak ditemukan", description: "Artikel tidak tersedia.", path: "/insight", noIndex: true })
+
   return createPageMetadata({
-    title: article.title,
-    description: article.excerpt,
+    title: article.meta_title || article.title,
+    description: article.meta_description || article.excerpt,
     path: `/insight/${article.slug}`,
+    canonicalUrl: article.canonical_url || undefined,
     type: "article",
     image: article.cover_image || undefined,
+    imageAlt: article.cover_image_alt || article.title,
+    noIndex: article.seo_noindex,
   })
 }
 
@@ -40,15 +44,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     ]),
     {
       "@context": "https://schema.org",
-      "@type": "Article",
+      "@type": article.category === "Berita" ? "NewsArticle" : "Article",
       headline: article.title,
-      description: article.excerpt,
+      description: article.meta_description || article.excerpt,
       datePublished: article.published_at,
       dateModified: article.updated_at,
-      mainEntityOfPage: `${SITE_URL}/insight/${article.slug}`,
+      mainEntityOfPage: article.canonical_url || `${SITE_URL}/insight/${article.slug}`,
       author: { "@type": "Organization", name: article.author },
       publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-      image: article.cover_image || `${SITE_URL}/opengraph-image`,
+      keywords: article.tags.join(", "),
+      image: article.cover_image ? { "@type": "ImageObject", url: article.cover_image, caption: article.cover_image_alt || article.title } : `${SITE_URL}/opengraph-image`,
     },
   ]
 
@@ -70,21 +75,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   <span className="inline-flex items-center gap-2"><UserRound className="h-4 w-4" />{article.author}</span>
                 </div>
               </div>
-              {article.cover_image ? <div className="relative min-h-[340px] overflow-hidden rounded-[2rem] shadow-2xl lg:col-span-5"><Image src={article.cover_image} alt="" fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 42vw" /></div> : null}
+              {article.cover_image ? <div className="relative min-h-[340px] overflow-hidden rounded-[2rem] shadow-2xl lg:col-span-5"><Image src={article.cover_image} alt={article.cover_image_alt || article.title} fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 42vw" /></div> : null}
             </div>
           </header>
           <div className="mx-auto max-w-4xl px-4 pb-20 sm:px-6 lg:px-8">
             <div className="rounded-[2rem] border bg-card p-6 shadow-sm sm:p-10">
-              <ArticleBody body={article.body} />
-              {article.tags.length ? (
-                <div className="mt-10 flex flex-wrap gap-2 border-t pt-6">
-                  {article.tags.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground">#{tag}</span>)}
-                </div>
-              ) : null}
+              <ArticleBody body={article.body} format={article.body_format} />
+              {article.tags.length ? <div className="mt-10 flex flex-wrap gap-2 border-t pt-6">{article.tags.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground">#{tag}</span>)}</div> : null}
             </div>
-            <Button asChild variant="outline" className="mt-8 rounded-full">
-              <Link href="/insight"><ArrowLeft className="mr-2 h-4 w-4" />Kembali ke semua artikel</Link>
-            </Button>
+            <Button asChild variant="outline" className="mt-8 rounded-full"><Link href="/insight"><ArrowLeft className="mr-2 h-4 w-4" />Kembali ke semua artikel</Link></Button>
           </div>
         </article>
       </main>

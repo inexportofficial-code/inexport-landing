@@ -1,8 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ExternalLink, Mail, MapPin, Phone } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react"
 
 const footerLinks = [
   {
@@ -33,68 +31,119 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#101012] text-white">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-32 -top-40 h-[460px] w-[460px] rounded-full bg-[#BC1824]/18 blur-3xl" />
-        <div className="absolute -bottom-44 left-1/3 h-[420px] w-[420px] rounded-full bg-[#FFA628]/10 blur-3xl" />
-      </div>
+    <footer className="site-footer">
+      <div className="site-footer__ambient site-footer__ambient--red" aria-hidden="true" />
+      <div className="site-footer__ambient site-footer__ambient--orange" aria-hidden="true" />
+      <div className="site-footer__pattern" aria-hidden="true" />
+      <div className="site-footer__orbit site-footer__orbit--one" aria-hidden="true" />
+      <div className="site-footer__orbit site-footer__orbit--two" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Link href="/" className="inline-flex rounded-2xl bg-white px-4 py-3 shadow-xl">
-              <span className="relative h-9 w-[150px] sm:w-[170px]">
-                <Image src="/inexportlogo.png" alt="INEXPORT" fill className="object-contain object-left" sizes="170px" />
-              </span>
+      <div className="site-footer__inner">
+        <div className="site-footer__topline">
+          <p>
+            <span aria-hidden="true" />
+            From Local to Global
+          </p>
+          <p>Prepare. Connect. Deal. Export.</p>
+        </div>
+
+        <div className="site-footer__main">
+          <div className="site-footer__brand-column">
+            <Link href="/" className="site-footer__logo" aria-label="INEXPORT — Halaman utama">
+              <Image
+                src="/inexport-logo-white.webp"
+                alt="INEXPORT"
+                fill
+                className="object-contain object-left"
+                sizes="220px"
+              />
             </Link>
-            <p className="mt-6 max-w-md text-sm leading-7 text-white/60">
-              INEXPORT connects export readiness, B2B sourcing, and deal progress in one focused journey for Indonesian suppliers and global buyers.
+
+            <p className="site-footer__description">
+              INEXPORT connects export readiness, B2B sourcing, and deal progress in one focused
+              journey for Indonesian suppliers and global buyers.
             </p>
-            <p className="mt-5 text-xs font-bold uppercase tracking-[0.22em] text-[#FFA628]">Dari Nusantara untuk Dunia</p>
-            <Button className="mt-7 h-11 rounded-full bg-white px-5 font-bold text-[#BC1824] hover:bg-white/90" asChild>
-              <a href="https://app.inexport.id" target="_blank" rel="noopener noreferrer">
-                Start on INEXPORT <ExternalLink className="ml-2 h-4 w-4" />
-              </a>
-            </Button>
+
+            <div className="site-footer__brand-signature" aria-label="INEXPORT journey">
+              {["Prepare", "Connect", "Deal", "Export"].map((item, index) => (
+                <span key={item}>
+                  <small>0{index + 1}</small>
+                  {item}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-4">
+          <nav className="site-footer__navigation" aria-label="Footer navigation">
             {footerLinks.map((column) => (
-              <div key={column.title}>
-                <p className="text-sm font-bold text-white">{column.title}</p>
-                <ul className="mt-4 space-y-3">
+              <div key={column.title} className="site-footer__link-group">
+                <p>{column.title}</p>
+                <ul>
                   {column.links.map((item) => (
                     <li key={item.name}>
-                      <Link href={item.href} className="text-sm text-white/55 transition-colors hover:text-[#FFA628]">{item.name}</Link>
+                      <Link href={item.href}>
+                        <span>{item.name}</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
+          </nav>
+        </div>
+
+        <div className="site-footer__contact-section">
+          <div className="site-footer__contact-intro">
+            <span>Connect with INEXPORT</span>
+            <p>Partnerships, sourcing needs, media, and platform support.</p>
           </div>
 
-          <div className="lg:col-span-3">
-            <p className="text-sm font-bold">Connect with INEXPORT</p>
-            <p className="mt-3 text-sm leading-6 text-white/50">For partnerships, sourcing needs, media, or platform support.</p>
-            <div className="mt-6 space-y-4">
-              <a href="mailto:inexport.official@gmail.com" className="flex items-start gap-3 text-sm text-white/65 transition-colors hover:text-white">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#FFA628]" />inexport.official@gmail.com
-              </a>
-              <a href="https://wa.me/6281387636261" target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 text-sm text-white/65 transition-colors hover:text-white">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#FFA628]" />+62 813-8763-6261
-              </a>
-              <span className="flex items-start gap-3 text-sm text-white/65">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FFA628]" />Jakarta, Indonesia
+          <div className="site-footer__contact-grid">
+            <a href="mailto:contact@inexport.id" className="site-footer__contact-item">
+              <span className="site-footer__contact-icon">
+                <Mail className="h-[19px] w-[19px]" aria-hidden="true" />
+              </span>
+              <span>
+                <small>Email</small>
+                contact@inexport.id
+              </span>
+              <ArrowUpRight className="site-footer__contact-arrow h-4 w-4" aria-hidden="true" />
+            </a>
+
+            <a
+              href="https://wa.me/6281387636261"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer__contact-item"
+            >
+              <span className="site-footer__contact-icon">
+                <Phone className="h-[19px] w-[19px]" aria-hidden="true" />
+              </span>
+              <span>
+                <small>WhatsApp</small>
+                +62 813-8763-6261
+              </span>
+              <ArrowUpRight className="site-footer__contact-arrow h-4 w-4" aria-hidden="true" />
+            </a>
+
+            <div className="site-footer__contact-item">
+              <span className="site-footer__contact-icon">
+                <MapPin className="h-[19px] w-[19px]" aria-hidden="true" />
+              </span>
+              <span>
+                <small>Location</small>
+                Jakarta, Indonesia
               </span>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/35 sm:flex-row sm:items-center sm:justify-between">
+        <div className="site-footer__bottom">
           <p>© {new Date().getFullYear()} INEXPORT. All rights reserved.</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <span>Prepare. Connect. Deal. Export.</span>
-            <Link href="/studio" className="transition-colors hover:text-white/70">Content Studio</Link>
+          <div>
+            <span>Dari Nusantara untuk Dunia</span>
+            <Link href="/studio">Content Studio</Link>
           </div>
         </div>
       </div>

@@ -9,6 +9,8 @@ type PageMetadataInput = {
   description: string
   path: string
   image?: string
+  imageAlt?: string
+  canonicalUrl?: string
   type?: "website" | "article"
   noIndex?: boolean
 }
@@ -18,10 +20,12 @@ export function createPageMetadata({
   description,
   path,
   image = DEFAULT_OG_IMAGE,
+  imageAlt,
+  canonicalUrl,
   type = "website",
   noIndex = false,
 }: PageMetadataInput): Metadata {
-  const canonical = path === "/" ? SITE_URL : `${SITE_URL}${path}`
+  const canonical = canonicalUrl || (path === "/" ? SITE_URL : `${SITE_URL}${path}`)
 
   return {
     title,
@@ -34,21 +38,9 @@ export function createPageMetadata({
       siteName: SITE_NAME,
       locale: "id_ID",
       type,
-      images: [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: `${title} — INEXPORT`,
-        },
-      ],
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt || `${title} — INEXPORT` }],
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [image],
-    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
     robots: noIndex
       ? { index: false, follow: false }
       : {

@@ -1,0 +1,59 @@
+.articleBody {
+  color: color-mix(in srgb, currentColor 82%, transparent);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.articleBody > :first-child { margin-top: 0; }
+.articleBody > :last-child { margin-bottom: 0; }
+.articleBody p { margin: 1.15rem 0; }
+.articleBody h2,
+.articleBody h3,
+.articleBody h4 {
+  color: currentColor;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+.articleBody h2 { margin: 2.7rem 0 1rem; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.12; }
+.articleBody h3 { margin: 2.15rem 0 0.8rem; font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.2; }
+.articleBody h4 { margin: 1.8rem 0 0.7rem; font-size: 1.16rem; }
+.articleBody strong { color: currentColor; font-weight: 750; }
+.articleBody em { font-style: italic; }
+.articleBody ul,
+.articleBody ol { margin: 1.35rem 0; padding-left: 1.45rem; }
+.articleBody ul { list-style: disc; }
+.articleBody ol { list-style: decimal; }
+.articleBody li { margin: 0.55rem 0; padding-left: 0.35rem; }
+.articleBody li::marker { color: #bc1823; font-weight: 700; }
+.articleBody blockquote {
+  margin: 2rem 0;
+  border-left: 3px solid transparent;
+  border-image: linear-gradient(180deg, #bc1823, #ffab29) 1;
+  padding: 0.4rem 0 0.4rem 1.35rem;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  font-size: 1.12em;
+  font-style: italic;
+}
+.articleBody a { color: #bc1823; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+.articleBody hr { margin: 2.7rem 0; border: 0; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+.articleBody code { border-radius: 0.35rem; background: color-mix(in srgb, currentColor 8%, transparent); padding: 0.15rem 0.35rem; font-size: 0.88em; }
+.articleBody pre { margin: 1.5rem 0; overflow-x: auto; border-radius: 0.9rem; background: #171516; padding: 1.2rem; color: #f8f5f5; }
+.articleBody pre code { background: transparent; padding: 0; }
+.articleBody figure { margin: 2.2rem 0; }
+.articleBody figure img,
+.articleBody > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 680px;
+  border-radius: 1.1rem;
+  object-fit: cover;
+  box-shadow: 0 20px 45px rgba(35, 30, 30, 0.1);
+}
+.articleBody figcaption { margin-top: 0.7rem; color: color-mix(in srgb, currentColor 55%, transparent); font-size: 0.82rem; line-height: 1.6; text-align: center; }
+
+@media (max-width: 640px) {
+  .articleBody { font-size: 1rem; line-height: 1.82; }
+  .articleBody figure img,
+  .articleBody > img { border-radius: 0.8rem; }
+}
