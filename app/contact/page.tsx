@@ -1,26 +1,300 @@
-import type { Metadata } from "next"
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import {
+  ArrowRight,
+  Building2,
+  Clock3,
+  ExternalLink,
+  Handshake,
+  Headphones,
+  Mail,
+  MapPin,
+  MessageSquareText,
+  Phone,
+  ShieldCheck,
+} from "lucide-react"
 
 import { ContactForm } from "@/components/contact-form"
-import { ContentSection } from "@/components/content-section"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
-import { PageHero } from "@/components/page-hero"
 import { StructuredData } from "@/components/structured-data"
 import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = createPageMetadata({ title: "Contact", description: "Hubungi INEXPORT untuk konsultasi ekspor, kemitraan, media, atau bantuan penggunaan platform.", path: "/contact" })
+import "./contact-page.css"
+
+export const metadata = createPageMetadata({
+  title: "Contact INEXPORT",
+  description:
+    "Hubungi INEXPORT untuk konsultasi ekspor, partnership, media, dan bantuan penggunaan platform.",
+  path: "/contact",
+})
+
+const inquiryFocus = [
+  {
+    icon: MessageSquareText,
+    title: "Export consultation",
+    description: "Bahas readiness, produk, dokumen, pricing, atau kebutuhan pendampingan.",
+  },
+  {
+    icon: Handshake,
+    title: "Partnership",
+    description: "Rancang kolaborasi program, komunitas, institusi, atau kebutuhan ekosistem.",
+  },
+  {
+    icon: Headphones,
+    title: "Platform support",
+    description: "Sampaikan kendala penggunaan, akses, atau pertanyaan terkait aktivitas akun.",
+  },
+]
 
 const contactItems = [
-  { icon: Mail, label: "Email", value: "contact@inexport.id", href: "mailto:contact@inexport.id" },
-  { icon: Phone, label: "WhatsApp", value: "+62 813-8763-6261", href: "https://wa.me/6281387636261" },
-  { icon: MapPin, label: "Lokasi", value: "Jakarta, Indonesia" },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "contact@inexport.id",
+    href: "mailto:contact@inexport.id",
+  },
+  {
+    icon: Phone,
+    label: "WhatsApp",
+    value: "+62 813-8763-6261",
+    href: "https://wa.me/6281387636261",
+  },
+  {
+    icon: MapPin,
+    label: "Location",
+    value: "Jakarta, Indonesia",
+  },
+]
+
+const responseSteps = [
+  {
+    number: "01",
+    title: "Formulir berhasil tercatat",
+    description: "Anda menerima nomor referensi sebagai bukti bahwa kebutuhan telah berhasil dikirim.",
+  },
+  {
+    number: "02",
+    title: "Diarahkan ke tim terkait",
+    description: "Jenis kebutuhan dan konteks yang Anda berikan membantu kami menentukan tim yang paling sesuai.",
+  },
+  {
+    number: "03",
+    title: "Tim menghubungi Anda",
+    description: "Tim akan menindaklanjuti melalui email atau WhatsApp berdasarkan informasi yang Anda berikan.",
+  },
 ]
 
 export default function ContactPage() {
-  return <div className="min-h-screen bg-background"><Header /><main>
-    <StructuredData data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
-    <PageHero eyebrow="Contact INEXPORT" title="Sampaikan kebutuhan Anda kepada tim yang tepat." description="Pilih jenis inquiry dan ceritakan konteksnya. Form akan menyiapkan email lengkap agar dapat Anda review sebelum dikirim." image={{ src: "/images/export/18-kesepakatan-buyer-supplier.webp", alt: "Pertemuan dan kesepakatan buyer dengan supplier Indonesia", label: "Let’s move the right opportunity forward" }} />
-    <ContentSection eyebrow="Hubungi kami" title="Konsultasi, partnership, media, dan platform support" className="bg-muted/35"><div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]"><ContactForm /><aside className="space-y-4">{contactItems.map((item) => { const Icon=item.icon; const card=<><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#BC1824]/10 text-[#BC1824]"><Icon className="h-5 w-5" /></div><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">{item.label}</p><p className="mt-1 font-semibold">{item.value}</p></div></>; return item.href ? <a key={item.label} href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="flex items-center gap-4 rounded-2xl border bg-card p-5 transition-colors hover:border-[#BC1824]/40">{card}</a> : <div key={item.label} className="flex items-center gap-4 rounded-2xl border bg-card p-5">{card}</div> })}<div className="rounded-2xl bg-gradient-to-br from-[#BC1824] to-[#FFA628] p-6 text-white"><MessageCircle className="h-6 w-6" /><h2 className="mt-4 text-xl font-bold">Sudah punya akun?</h2><p className="mt-2 text-sm leading-6 text-white/80">Untuk bantuan yang terkait akun atau aktivitas platform, masuk ke aplikasi agar tim dapat memahami konteksnya.</p><a href="https://app.inexport.id" target="_blank" rel="noreferrer" className="mt-5 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-[#BC1824]">Buka platform</a></div></aside></div></ContentSection>
-  </main><Footer /></div>
+  return (
+    <div className="contact-page min-h-screen">
+      <Header />
+      <main>
+        <StructuredData
+          data={[
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Contact", path: "/contact" },
+            ]),
+            {
+              "@context": "https://schema.org",
+              "@type": "ContactPage",
+              name: "Contact INEXPORT",
+              description:
+                "Hubungi INEXPORT untuk konsultasi ekspor, partnership, media, dan bantuan penggunaan platform.",
+            },
+          ]}
+        />
+
+        <section className="contact-hero" aria-labelledby="contact-hero-title">
+          <div className="contact-hero__mesh contact-hero__mesh--red" aria-hidden="true" />
+          <div className="contact-hero__mesh contact-hero__mesh--orange" aria-hidden="true" />
+          <div className="contact-hero__pattern" aria-hidden="true" />
+
+          <div className="contact-hero__inner">
+            <div className="contact-hero__copy">
+              <p className="contact-eyebrow">Contact INEXPORT</p>
+              <h1 id="contact-hero-title">Hubungi INEXPORT sesuai kebutuhan Anda.</h1>
+              <p className="contact-hero__description">
+                Sampaikan kebutuhan bisnis, kolaborasi, media, atau bantuan platform melalui formulir berikut. Tim kami akan meninjau informasi yang Anda kirimkan dan mengarahkannya kepada pihak yang paling relevan.
+              </p>
+
+              <div className="contact-hero__actions">
+                <a href="#contact-form" className="contact-primary-link">
+                  Hubungi tim INEXPORT <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://app.inexport.id"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-secondary-link"
+                >
+                  Buka platform <ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
+
+              <div className="contact-hero__signals" aria-label="Jenis kebutuhan yang dapat disampaikan">
+                {inquiryFocus.map((item, index) => {
+                  const Icon = item.icon
+                  return (
+                    <div key={item.title}>
+                      <span>0{index + 1}</span>
+                      <Icon className="h-4 w-4" />
+                      <p>{item.title}</p>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+
+            <div className="contact-hero__visual">
+              <div className="contact-hero__image">
+                <Image
+                  src="/images/export/18-kesepakatan-buyer-supplier.webp"
+                  alt="Pertemuan dan kesepakatan buyer dengan supplier Indonesia"
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 46vw"
+                />
+                <div className="contact-hero__image-shade" aria-hidden="true" />
+                <div className="contact-hero__image-copy">
+                  <span>Move the right opportunity forward</span>
+                  <strong>Context first. Response with direction.</strong>
+                </div>
+              </div>
+              <div className="contact-hero__visual-index" aria-hidden="true">
+                <span>INEXPORT</span>
+                <span>CONTACT / 01</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact-form" className="contact-workspace" aria-labelledby="contact-workspace-title">
+          <div className="contact-workspace__inner">
+            <div className="contact-workspace__heading">
+              <div>
+                <p className="contact-eyebrow">Start the conversation</p>
+                <h2 id="contact-workspace-title">Ceritakan kebutuhan Anda dengan jelas dan terarah.</h2>
+              </div>
+              <p>
+                Isi informasi utama yang membantu tim memahami kebutuhan Anda. Setelah formulir berhasil dikirim, Anda akan menerima nomor referensi sebagai bukti pengiriman.
+              </p>
+            </div>
+
+            <div className="contact-workspace__layout">
+              <aside className="contact-workspace__guide" aria-label="Panduan pengisian inquiry">
+                <div className="contact-workspace__guide-label">
+                  <ShieldCheck className="h-5 w-5" />
+                  <span>Informasi yang membantu proses review</span>
+                </div>
+                <h3>Ceritakan kebutuhan Anda secara ringkas dan spesifik.</h3>
+                <ol>
+                  {[
+                    "Jelaskan tujuan, kendala, atau peluang yang ingin dibahas.",
+                    "Tambahkan konteks bisnis, produk, program, atau pihak yang terlibat.",
+                    "Sampaikan hasil atau bentuk tindak lanjut yang Anda harapkan.",
+                  ].map((item, index) => (
+                    <li key={item}>
+                      <span>0{index + 1}</span>
+                      <p>{item}</p>
+                    </li>
+                  ))}
+                </ol>
+                <div className="contact-workspace__response-note">
+                  <Clock3 className="h-5 w-5" />
+                  <div>
+                    <strong>Proses penanganan</strong>
+                    <p>Formulir akan ditinjau dan diarahkan kepada tim yang sesuai dengan jenis kebutuhan Anda.</p>
+                  </div>
+                </div>
+              </aside>
+
+              <ContactForm />
+            </div>
+
+            <div className="contact-directory" aria-label="Kontak langsung INEXPORT">
+              <div className="contact-directory__intro">
+                <span>Direct channels</span>
+                <p>Gunakan email atau WhatsApp untuk kebutuhan yang memerlukan komunikasi langsung.</p>
+              </div>
+
+              {contactItems.map((item) => {
+                const Icon = item.icon
+                const content = (
+                  <>
+                    <span className="contact-directory__icon">
+                      <Icon className="h-[18px] w-[18px]" />
+                    </span>
+                    <span>
+                      <small>{item.label}</small>
+                      <strong>{item.value}</strong>
+                    </span>
+                    {item.href ? <ArrowRight className="ml-auto h-4 w-4" /> : null}
+                  </>
+                )
+
+                return item.href ? (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="contact-directory__item"
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div key={item.label} className="contact-directory__item">
+                    {content}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-response" aria-labelledby="contact-response-title">
+          <div className="contact-response__grid" aria-hidden="true" />
+          <div className="contact-response__glow" aria-hidden="true" />
+          <div className="contact-response__inner">
+            <div className="contact-response__heading">
+              <div>
+                <p className="contact-eyebrow contact-eyebrow--light">What happens next</p>
+                <h2 id="contact-response-title">Dari kebutuhan yang tercatat hingga tindak lanjut yang jelas.</h2>
+              </div>
+              <p>
+                Setiap formulir yang berhasil dikirim akan memperoleh nomor referensi. Informasi tersebut membantu tim meninjau kebutuhan dan menyiapkan tindak lanjut yang sesuai.
+              </p>
+            </div>
+
+            <div className="contact-response__steps">
+              {responseSteps.map((step) => (
+                <div key={step.number}>
+                  <span>{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="contact-response__account">
+              <div>
+                <Building2 className="h-5 w-5" />
+                <span>Butuh bantuan terkait akun INEXPORT?</span>
+              </div>
+              <p>
+                Untuk kendala login, verifikasi, transaksi, atau aktivitas di dalam platform, masuk ke aplikasi agar tim dapat melihat konteks akun Anda dengan lebih akurat.
+              </p>
+              <Link href="https://app.inexport.id" target="_blank" rel="noopener noreferrer">
+                Buka platform <ExternalLink className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  )
 }
