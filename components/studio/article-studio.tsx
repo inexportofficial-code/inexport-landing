@@ -262,8 +262,12 @@ export function ArticleStudio({ initialArticles, databaseConfigured }: { initial
           </section>
 
           <section className="studio-form-section studio-form-section--editor">
-            <div className="studio-form-section__heading"><span>03</span><div><h4>Isi artikel</h4><p>Gunakan struktur heading, paragraf, list, quote, link, dan gambar agar mudah dibaca.</p></div></div>
-            <RichTextEditor value={draft.body} onChange={(value) => update("body", value)} />
+            <div className="studio-form-section__heading"><span>03</span><div><h4>Isi artikel</h4><p>Gunakan editor visual atau mode HTML untuk menyusun heading, paragraf, list, quote, link, tabel, dan gambar.</p></div></div>
+            <RichTextEditor
+              value={draft.body}
+              onChange={(value) => update("body", value)}
+              onFormatChange={() => update("body_format", "html")}
+            />
           </section>
 
           <section className="studio-form-section studio-form-section--seo">

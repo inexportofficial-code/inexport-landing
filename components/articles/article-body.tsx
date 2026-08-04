@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-import { sanitizeArticleHtml } from "@/lib/article-html"
+import { looksLikeArticleHtml, prepareArticleHtml, slugifyArticleHeading } from "@/lib/article-html"
 import type { ArticleBodyFormat } from "@/lib/articles"
 
 import styles from "./article-body.module.css"
@@ -15,40 +15,84 @@ function inline(text: string): ReactNode {
 function MarkdownBody({ body }: { body: string }) {
   const lines = body.split("\n")
   const nodes: ReactNode[] = []
+  const usedHeadingIds = new Map<string, number>()
   let bullets: string[] = []
+  let numbers: string[] = []
 
-  const flushBullets = () => {
-    if (!bullets.length) return
-    nodes.push(
-      <ul key={`ul-${nodes.length}`}>
-        {bullets.map((item) => <li key={item}>{inline(item)}</li>)}
-      </ul>,
-    )
-    bullets = []
+  const headingId = (text: string) => {
+    const base = slugifyArticleHeading(text) || "bagian-artikel"
+    const count = usedHeadingIds.get(base) ?? 0
+    usedHeadingIds.set(base, count + 1)
+    return count ? `${base}-${count + 1}` : base
+  }
+
+  const flushLists = () => {
+    if (bullets.length) {
+      nodes.push(
+        <ul key={`ul-${nodes.length}`}>
+          {bullets.map((item, index) => <li key={`${item}-${index}`}>{inline(item)}</li>)}
+        </ul>,
+      )
+      bullets = []
+    }
+
+    if (numbers.length) {
+      nodes.push(
+        <ol key={`ol-${nodes.length}`}>
+          {numbers.map((item, index) => <li key={`${item}-${index}`}>{inline(item)}</li>)}
+        </ol>,
+      )
+      numbers = []
+    }
   }
 
   lines.forEach((line) => {
     const value = line.trim()
     if (!value) {
-      flushBullets()
+      flushLists()
       return
     }
+
     if (value.startsWith("- ")) {
+      numbers = []
       bullets.push(value.slice(2))
       return
     }
-    flushBullets()
-    if (value.startsWith("### ")) nodes.push(<h3 key={`h3-${nodes.length}`}>{inline(value.slice(4))}</h3>)
-    else if (value.startsWith("## ")) nodes.push(<h2 key={`h2-${nodes.length}`}>{inline(value.slice(3))}</h2>)
-    else nodes.push(<p key={`p-${nodes.length}`}>{inline(value)}</p>)
+
+    const numbered = value.match(/^\d+\.\s+(.+)$/)
+    if (numbered) {
+      bullets = []
+      numbers.push(numbered[1])
+      return
+    }
+
+    flushLists()
+
+    if (value.startsWith("#### ")) {
+      const text = value.slice(5)
+      nodes.push(<h4 id={headingId(text)} key={`h4-${nodes.length}`}>{inline(text)}</h4>)
+    } else if (value.startsWith("### ")) {
+      const text = value.slice(4)
+      nodes.push(<h3 id={headingId(text)} key={`h3-${nodes.length}`}>{inline(text)}</h3>)
+    } else if (value.startsWith("## ")) {
+      const text = value.slice(3)
+      nodes.push(<h2 id={headingId(text)} key={`h2-${nodes.length}`}>{inline(text)}</h2>)
+    } else if (value.startsWith("> ")) {
+      nodes.push(<blockquote key={`quote-${nodes.length}`}>{inline(value.slice(2))}</blockquote>)
+    } else {
+      nodes.push(<p key={`p-${nodes.length}`}>{inline(value)}</p>)
+    }
   })
-  flushBullets()
+
+  flushLists()
   return <>{nodes}</>
 }
 
 export function ArticleBody({ body, format = "markdown" }: { body: string; format?: ArticleBodyFormat }) {
-  if (format === "html") {
-    return <div className={styles.articleBody} dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(body) }} />
+  const shouldRenderHtml = format === "html" || looksLikeArticleHtml(body)
+
+  if (shouldRenderHtml) {
+    return <div className={styles.articleBody} dangerouslySetInnerHTML={{ __html: prepareArticleHtml(body) }} />
   }
 
   return (

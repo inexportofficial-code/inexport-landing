@@ -1,4 +1,4 @@
-import { hasMeaningfulArticleContent, sanitizeArticleHtml } from "@/lib/article-html"
+import { hasMeaningfulArticleContent, looksLikeArticleHtml, sanitizeArticleHtml } from "@/lib/article-html"
 
 export type ArticleCategory = "Insight" | "Berita" | "Panduan"
 export type ArticleStatus = "draft" | "published"
@@ -47,7 +47,7 @@ function cleanCanonicalUrl(value: unknown) {
 function hydrateArticle(article: RawArticle): Article {
   return {
     ...article,
-    body_format: article.body_format === "html" ? "html" : "markdown",
+    body_format: article.body_format === "html" || looksLikeArticleHtml(article.body) ? "html" : "markdown",
     cover_image: article.cover_image || null,
     cover_image_alt: article.cover_image_alt || article.title || "",
     reviewer: article.reviewer || null,
@@ -67,8 +67,9 @@ export function normalizeArticle(body: Partial<ArticleInput>) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")
   const status: ArticleStatus = body.status === "published" ? "published" : "draft"
-  const bodyFormat: ArticleBodyFormat = body.body_format === "markdown" ? "markdown" : "html"
-  const normalizedBody = bodyFormat === "html" ? sanitizeArticleHtml(String(body.body || "")) : String(body.body || "").trim()
+  const rawBody = String(body.body || "")
+  const bodyFormat: ArticleBodyFormat = body.body_format === "html" || looksLikeArticleHtml(rawBody) ? "html" : "markdown"
+  const normalizedBody = bodyFormat === "html" ? sanitizeArticleHtml(rawBody) : rawBody.trim()
 
   return {
     slug,
