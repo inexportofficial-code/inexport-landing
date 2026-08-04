@@ -38,15 +38,6 @@ function discover(page: HTMLElement) {
   ])
   if (heroGroup) groups.push(heroGroup)
 
-  const reading = element(page.querySelector(".article-detail-reading__inner"))
-  const readingGroup = group(reading, [
-    [element(reading?.querySelector(".article-detail-rail")), "left", 0],
-    [element(reading?.querySelector(".article-detail-content__intro")), "up", 80],
-    [element(reading?.querySelector(".article-detail-content > div[class*='articleBody']")), "up", 150],
-    [element(reading?.querySelector(".article-detail-author")), "up", 230],
-  ])
-  if (readingGroup) groups.push(readingGroup)
-
   const relatedHeading = element(page.querySelector(".article-detail-related__heading"))
   const relatedHeadingGroup = group(relatedHeading, [
     [element(relatedHeading?.querySelector(".article-detail-eyebrow")), "left", 0],
@@ -55,7 +46,7 @@ function discover(page: HTMLElement) {
   ])
   if (relatedHeadingGroup) groups.push(relatedHeadingGroup)
 
-  page.querySelectorAll<HTMLElement>(".article-detail-related__item").forEach((item, index) => {
+  page.querySelectorAll<HTMLElement>(".article-detail-related__item").forEach((item) => {
     const itemGroup = group(item, [
       [element(item.querySelector(".article-detail-related__number")), "left", 0],
       [element(item.querySelector(".article-detail-related__copy")), "up", 60],
