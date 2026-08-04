@@ -42,7 +42,7 @@ function queryAll(root: ParentNode, selector: string): HTMLElement[] {
   return Array.from(root.querySelectorAll<HTMLElement>(selector))
 }
 
-function createGroup(root: HTMLElement | null): MotionGroup | null {
+function createGroup(root: HTMLElement | null | undefined): MotionGroup | null {
   return root ? { root, items: [] } : null
 }
 
