@@ -1,0 +1,69 @@
+/*
+ * Entrance motion for /resources only.
+ * This file intentionally changes no layout, dimensions, typography, colors,
+ * borders, shadows, hover states, or existing component animations.
+ */
+
+.resources-page.resources-motion-enabled .resources-motion-item {
+  --resources-motion-x: 0px;
+  --resources-motion-y: 22px;
+  --resources-motion-scale: 1;
+  opacity: 0;
+  transform: translate3d(var(--resources-motion-x), var(--resources-motion-y), 0)
+    scale(var(--resources-motion-scale));
+  transition-property: opacity, transform;
+  transition-duration: var(--resources-motion-duration, 700ms);
+  transition-delay: var(--resources-motion-delay, 0ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.resources-page.resources-motion-enabled .resources-motion-item--left {
+  --resources-motion-x: -24px;
+  --resources-motion-y: 0px;
+}
+
+.resources-page.resources-motion-enabled .resources-motion-item--right {
+  --resources-motion-x: 24px;
+  --resources-motion-y: 0px;
+}
+
+.resources-page.resources-motion-enabled .resources-motion-item--scale {
+  --resources-motion-x: 0px;
+  --resources-motion-y: 10px;
+  --resources-motion-scale: 0.975;
+}
+
+.resources-page.resources-motion-enabled
+  .resources-motion-item.resources-motion-item--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 767px) {
+  .resources-page.resources-motion-enabled .resources-motion-item {
+    --resources-motion-y: 16px;
+  }
+
+  .resources-page.resources-motion-enabled .resources-motion-item--left,
+  .resources-page.resources-motion-enabled .resources-motion-item--right {
+    --resources-motion-x: 0px;
+    --resources-motion-y: 16px;
+  }
+
+  .resources-page.resources-motion-enabled .resources-motion-item--scale {
+    --resources-motion-y: 8px;
+    --resources-motion-scale: 0.985;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resources-page.resources-motion-enabled .resources-motion-item,
+  .resources-page.resources-motion-enabled
+    .resources-motion-item.resources-motion-item--visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

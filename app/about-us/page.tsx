@@ -11,6 +11,7 @@ import {
   Workflow,
 } from "lucide-react"
 
+import { AboutEntranceMotion } from "@/components/about-entrance-motion"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
@@ -19,6 +20,7 @@ import { Button } from "@/components/ui/button"
 import { breadcrumbJsonLd, createPageMetadata, SITE_URL } from "@/lib/seo"
 
 import "./about-page.css"
+import "./about-entrance-motion.css"
 
 export const metadata = createPageMetadata({
   title: "Tentang INEXPORT | Dari Nusantara untuk Dunia",
@@ -91,6 +93,7 @@ export default function AboutUsPage() {
   return (
     <div className="about-page min-h-screen bg-background">
       <StructuredData data={jsonLd} />
+      <AboutEntranceMotion />
       <Header />
 
       <main>

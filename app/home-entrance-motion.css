@@ -1,0 +1,76 @@
+/*
+ * Homepage entrance motion only.
+ * This file intentionally changes no layout, sizing, typography, color,
+ * spacing, border, hover, or component styling.
+ */
+
+.home-page.home-motion-enabled .home-motion-item {
+  --home-motion-x: 0px;
+  --home-motion-y: 22px;
+  --home-motion-scale: 1;
+  opacity: 0;
+  transform: translate3d(var(--home-motion-x), var(--home-motion-y), 0)
+    scale(var(--home-motion-scale));
+  transition-property: opacity, transform;
+  transition-duration: var(--home-motion-duration, 720ms);
+  transition-delay: var(--home-motion-delay, 0ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.home-page.home-motion-enabled .home-motion-item--left {
+  --home-motion-x: -24px;
+  --home-motion-y: 0px;
+}
+
+.home-page.home-motion-enabled .home-motion-item--right {
+  --home-motion-x: 24px;
+  --home-motion-y: 0px;
+}
+
+.home-page.home-motion-enabled .home-motion-item--scale {
+  --home-motion-x: 0px;
+  --home-motion-y: 10px;
+  --home-motion-scale: 0.975;
+}
+
+.home-page.home-motion-enabled .home-motion-item--line {
+  --home-motion-x: 0px;
+  --home-motion-y: 0px;
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.home-page.home-motion-enabled .home-motion-item.home-motion-item--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 767px) {
+  .home-page.home-motion-enabled .home-motion-item {
+    --home-motion-y: 16px;
+  }
+
+  .home-page.home-motion-enabled .home-motion-item--left,
+  .home-page.home-motion-enabled .home-motion-item--right {
+    --home-motion-x: 0px;
+    --home-motion-y: 16px;
+  }
+
+  .home-page.home-motion-enabled .home-motion-item--scale {
+    --home-motion-y: 8px;
+    --home-motion-scale: 0.985;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page.home-motion-enabled .home-motion-item,
+  .home-page.home-motion-enabled .home-motion-item--line,
+  .home-page.home-motion-enabled .home-motion-item.home-motion-item--visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

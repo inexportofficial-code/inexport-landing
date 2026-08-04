@@ -12,6 +12,7 @@ import {
 } from "lucide-react"
 
 import { CTASection } from "@/components/cta-section"
+import { ServicesEntranceMotion } from "@/components/services-entrance-motion"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { StructuredData } from "@/components/structured-data"
@@ -19,6 +20,7 @@ import { Button } from "@/components/ui/button"
 import { breadcrumbJsonLd, createPageMetadata, SITE_URL } from "@/lib/seo"
 
 import "./services-page.css"
+import "./services-entrance-motion.css"
 
 export const metadata = createPageMetadata({
   title: "Layanan INEXPORT | Review Kesiapan, Dokumen & Sourcing",
@@ -98,6 +100,7 @@ export default function ServicesPage() {
   return (
     <div className="services-page min-h-screen bg-background">
       <StructuredData data={jsonLd} />
+      <ServicesEntranceMotion />
       <Header />
 
       <main>

@@ -1,0 +1,69 @@
+/*
+ * Entrance motion for /about-us only.
+ * This file intentionally changes no layout, dimensions, typography, colors,
+ * borders, shadows, hover states, or existing component animations.
+ */
+
+.about-page.about-motion-enabled .about-motion-item {
+  --about-motion-x: 0px;
+  --about-motion-y: 22px;
+  --about-motion-scale: 1;
+  opacity: 0;
+  transform: translate3d(var(--about-motion-x), var(--about-motion-y), 0)
+    scale(var(--about-motion-scale));
+  transition-property: opacity, transform;
+  transition-duration: var(--about-motion-duration, 700ms);
+  transition-delay: var(--about-motion-delay, 0ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.about-page.about-motion-enabled .about-motion-item--left {
+  --about-motion-x: -24px;
+  --about-motion-y: 0px;
+}
+
+.about-page.about-motion-enabled .about-motion-item--right {
+  --about-motion-x: 24px;
+  --about-motion-y: 0px;
+}
+
+.about-page.about-motion-enabled .about-motion-item--scale {
+  --about-motion-x: 0px;
+  --about-motion-y: 10px;
+  --about-motion-scale: 0.975;
+}
+
+.about-page.about-motion-enabled
+  .about-motion-item.about-motion-item--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 767px) {
+  .about-page.about-motion-enabled .about-motion-item {
+    --about-motion-y: 16px;
+  }
+
+  .about-page.about-motion-enabled .about-motion-item--left,
+  .about-page.about-motion-enabled .about-motion-item--right {
+    --about-motion-x: 0px;
+    --about-motion-y: 16px;
+  }
+
+  .about-page.about-motion-enabled .about-motion-item--scale {
+    --about-motion-y: 8px;
+    --about-motion-scale: 0.985;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page.about-motion-enabled .about-motion-item,
+  .about-page.about-motion-enabled
+    .about-motion-item.about-motion-item--visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

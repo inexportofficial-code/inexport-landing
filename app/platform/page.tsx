@@ -20,12 +20,14 @@ import { Header } from "@/components/header"
 import { CorePillarCard } from "@/components/platform/core-pillar-card"
 import { HowItWorks } from "@/components/platform/how-it-works"
 import { PlatformPreview } from "@/components/platform/platform-preview"
+import { PlatformEntranceMotion } from "@/components/platform-entrance-motion"
 import { RoleJourneyTabs } from "@/components/platform/role-journey-tabs"
 import { StructuredData } from "@/components/structured-data"
 import { Button } from "@/components/ui/button"
 import { breadcrumbJsonLd, createPageMetadata, SITE_URL } from "@/lib/seo"
 
 import "./platform-page.css"
+import "./platform-entrance-motion.css"
 
 export const metadata = createPageMetadata({
   title: "Platform INEXPORT | Export Readiness, Sourcing & Deal Ekspor",
@@ -161,6 +163,7 @@ function SectionHeading({
 export default function PlatformPage() {
   return (
     <div className="platform-page min-h-screen">
+      <PlatformEntranceMotion />
       <StructuredData data={jsonLd} />
       <Header />
 

@@ -1,0 +1,78 @@
+/*
+ * Entrance motion for /export-services only.
+ * This file intentionally changes no layout, dimensions, typography, colors,
+ * borders, shadows, hover states, or existing component animations.
+ */
+
+.services-page.services-motion-enabled .services-motion-item {
+  --services-motion-x: 0px;
+  --services-motion-y: 22px;
+  --services-motion-scale: 1;
+  opacity: 0;
+  transform: translate3d(var(--services-motion-x), var(--services-motion-y), 0)
+    scale(var(--services-motion-scale));
+  transition-property: opacity, transform;
+  transition-duration: var(--services-motion-duration, 700ms);
+  transition-delay: var(--services-motion-delay, 0ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.services-page.services-motion-enabled .services-motion-item--left {
+  --services-motion-x: -24px;
+  --services-motion-y: 0px;
+}
+
+.services-page.services-motion-enabled .services-motion-item--right {
+  --services-motion-x: 24px;
+  --services-motion-y: 0px;
+}
+
+.services-page.services-motion-enabled .services-motion-item--scale {
+  --services-motion-x: 0px;
+  --services-motion-y: 10px;
+  --services-motion-scale: 0.975;
+}
+
+.services-page.services-motion-enabled .services-motion-item--line {
+  --services-motion-x: 0px;
+  --services-motion-y: 0px;
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.services-page.services-motion-enabled
+  .services-motion-item.services-motion-item--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 767px) {
+  .services-page.services-motion-enabled .services-motion-item {
+    --services-motion-y: 16px;
+  }
+
+  .services-page.services-motion-enabled .services-motion-item--left,
+  .services-page.services-motion-enabled .services-motion-item--right {
+    --services-motion-x: 0px;
+    --services-motion-y: 16px;
+  }
+
+  .services-page.services-motion-enabled .services-motion-item--scale {
+    --services-motion-y: 8px;
+    --services-motion-scale: 0.985;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-page.services-motion-enabled .services-motion-item,
+  .services-page.services-motion-enabled .services-motion-item--line,
+  .services-page.services-motion-enabled
+    .services-motion-item.services-motion-item--visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

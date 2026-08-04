@@ -1,0 +1,78 @@
+/*
+ * Entrance motion for /platform only.
+ * This file intentionally changes no layout, dimensions, typography, colors,
+ * borders, shadows, hover states, or existing component animations.
+ */
+
+.platform-page.platform-motion-enabled .platform-motion-item {
+  --platform-motion-x: 0px;
+  --platform-motion-y: 22px;
+  --platform-motion-scale: 1;
+  opacity: 0;
+  transform: translate3d(var(--platform-motion-x), var(--platform-motion-y), 0)
+    scale(var(--platform-motion-scale));
+  transition-property: opacity, transform;
+  transition-duration: var(--platform-motion-duration, 700ms);
+  transition-delay: var(--platform-motion-delay, 0ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.platform-page.platform-motion-enabled .platform-motion-item--left {
+  --platform-motion-x: -24px;
+  --platform-motion-y: 0px;
+}
+
+.platform-page.platform-motion-enabled .platform-motion-item--right {
+  --platform-motion-x: 24px;
+  --platform-motion-y: 0px;
+}
+
+.platform-page.platform-motion-enabled .platform-motion-item--scale {
+  --platform-motion-x: 0px;
+  --platform-motion-y: 10px;
+  --platform-motion-scale: 0.975;
+}
+
+.platform-page.platform-motion-enabled .platform-motion-item--line {
+  --platform-motion-x: 0px;
+  --platform-motion-y: 0px;
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.platform-page.platform-motion-enabled
+  .platform-motion-item.platform-motion-item--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 767px) {
+  .platform-page.platform-motion-enabled .platform-motion-item {
+    --platform-motion-y: 16px;
+  }
+
+  .platform-page.platform-motion-enabled .platform-motion-item--left,
+  .platform-page.platform-motion-enabled .platform-motion-item--right {
+    --platform-motion-x: 0px;
+    --platform-motion-y: 16px;
+  }
+
+  .platform-page.platform-motion-enabled .platform-motion-item--scale {
+    --platform-motion-y: 8px;
+    --platform-motion-scale: 0.985;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-page.platform-motion-enabled .platform-motion-item,
+  .platform-page.platform-motion-enabled .platform-motion-item--line,
+  .platform-page.platform-motion-enabled
+    .platform-motion-item.platform-motion-item--visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

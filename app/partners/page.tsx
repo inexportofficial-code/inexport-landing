@@ -13,12 +13,14 @@ import {
 } from "lucide-react"
 
 import { Footer } from "@/components/footer"
+import { PartnersEntranceMotion } from "@/components/partners-entrance-motion"
 import { Header } from "@/components/header"
 import { StructuredData } from "@/components/structured-data"
 import { Button } from "@/components/ui/button"
 import { breadcrumbJsonLd, createPageMetadata, SITE_URL } from "@/lib/seo"
 
 import "./partners-page.css"
+import "./partners-entrance-motion.css"
 
 export const metadata: Metadata = createPageMetadata({
   title: "Partners",
@@ -98,6 +100,7 @@ export default function PartnersPage() {
   return (
     <div className="partners-page min-h-screen bg-background">
       <StructuredData data={jsonLd} />
+      <PartnersEntranceMotion />
       <Header />
 
       <main>

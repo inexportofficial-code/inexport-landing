@@ -6,12 +6,14 @@ import { ArrowRight, CalendarDays, Sparkles } from "lucide-react"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
+import { InsightEntranceMotion } from "@/components/insight-entrance-motion"
 import { InsightExplorer } from "@/components/insight/insight-explorer"
 import { StructuredData } from "@/components/structured-data"
 import { formatArticleDate, getPublishedArticles } from "@/lib/articles"
 import { breadcrumbJsonLd, createPageMetadata, SITE_URL } from "@/lib/seo"
 
 import "./insight-page.css"
+import "./insight-entrance-motion.css"
 
 export const metadata: Metadata = createPageMetadata({
   title: "Insight & Berita",
@@ -49,6 +51,7 @@ export default async function InsightPage() {
 
   return (
     <div className="insight-page min-h-screen bg-white dark:bg-[#101010]">
+      <InsightEntranceMotion />
       <Header />
       <main>
         <StructuredData data={jsonLd} />

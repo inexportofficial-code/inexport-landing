@@ -1,0 +1,78 @@
+/*
+ * Entrance motion for /export-academy only.
+ * This file intentionally changes no layout, dimensions, typography, colors,
+ * borders, shadows, hover states, or existing component animations.
+ */
+
+.academy-page.academy-motion-enabled .academy-motion-item {
+  --academy-motion-x: 0px;
+  --academy-motion-y: 22px;
+  --academy-motion-scale: 1;
+  opacity: 0;
+  transform: translate3d(var(--academy-motion-x), var(--academy-motion-y), 0)
+    scale(var(--academy-motion-scale));
+  transition-property: opacity, transform;
+  transition-duration: var(--academy-motion-duration, 700ms);
+  transition-delay: var(--academy-motion-delay, 0ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.academy-page.academy-motion-enabled .academy-motion-item--left {
+  --academy-motion-x: -24px;
+  --academy-motion-y: 0px;
+}
+
+.academy-page.academy-motion-enabled .academy-motion-item--right {
+  --academy-motion-x: 24px;
+  --academy-motion-y: 0px;
+}
+
+.academy-page.academy-motion-enabled .academy-motion-item--scale {
+  --academy-motion-x: 0px;
+  --academy-motion-y: 10px;
+  --academy-motion-scale: 0.975;
+}
+
+.academy-page.academy-motion-enabled .academy-motion-item--line {
+  --academy-motion-x: 0px;
+  --academy-motion-y: 0px;
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.academy-page.academy-motion-enabled
+  .academy-motion-item.academy-motion-item--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 767px) {
+  .academy-page.academy-motion-enabled .academy-motion-item {
+    --academy-motion-y: 16px;
+  }
+
+  .academy-page.academy-motion-enabled .academy-motion-item--left,
+  .academy-page.academy-motion-enabled .academy-motion-item--right {
+    --academy-motion-x: 0px;
+    --academy-motion-y: 16px;
+  }
+
+  .academy-page.academy-motion-enabled .academy-motion-item--scale {
+    --academy-motion-y: 8px;
+    --academy-motion-scale: 0.985;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academy-page.academy-motion-enabled .academy-motion-item,
+  .academy-page.academy-motion-enabled .academy-motion-item--line,
+  .academy-page.academy-motion-enabled
+    .academy-motion-item.academy-motion-item--visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

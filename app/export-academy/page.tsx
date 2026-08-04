@@ -13,6 +13,7 @@ import {
   Video,
 } from "lucide-react"
 
+import { AcademyEntranceMotion } from "@/components/academy-entrance-motion"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
@@ -21,6 +22,7 @@ import { Button } from "@/components/ui/button"
 import { breadcrumbJsonLd, createPageMetadata, SITE_URL } from "@/lib/seo"
 
 import "./academy-page.css"
+import "./academy-entrance-motion.css"
 
 export const metadata = createPageMetadata({
   title: "INEXPORT Academy | Belajar Ekspor & Konsultasi Mentor",
@@ -110,6 +112,7 @@ export default function AcademyPage() {
   return (
     <div className="academy-page min-h-screen bg-background">
       <StructuredData data={jsonLd} />
+      <AcademyEntranceMotion />
       <Header />
 
       <main>

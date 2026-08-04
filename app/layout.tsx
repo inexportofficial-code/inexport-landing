@@ -4,12 +4,14 @@ import { Analytics } from "@vercel/analytics/next"
 import Script from "next/script"
 import { ThemeProvider } from "next-themes"
 
+import { HomeEntranceMotion } from "@/components/home-entrance-motion"
 import { PageLoader } from "@/components/page-loader"
 import { SITE_NAME, SITE_URL } from "@/lib/seo"
 import "./globals.css"
 import "./site-chrome.css"
 import "./shared-platform-widgets.css"
 import "./page-loader.css"
+import "./home-entrance-motion.css"
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -86,6 +88,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <PageLoader />
+          <HomeEntranceMotion />
           {children}
           {process.env.NODE_ENV === "production" ? <Analytics /> : null}
         </ThemeProvider>

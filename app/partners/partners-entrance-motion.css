@@ -1,0 +1,69 @@
+/*
+ * Entrance motion for /partners only.
+ * This file intentionally changes no layout, dimensions, typography, colors,
+ * borders, shadows, hover states, or existing component animations.
+ */
+
+.partners-page.partners-motion-enabled .partners-motion-item {
+  --partners-motion-x: 0px;
+  --partners-motion-y: 22px;
+  --partners-motion-scale: 1;
+  opacity: 0;
+  transform: translate3d(var(--partners-motion-x), var(--partners-motion-y), 0)
+    scale(var(--partners-motion-scale));
+  transition-property: opacity, transform;
+  transition-duration: var(--partners-motion-duration, 700ms);
+  transition-delay: var(--partners-motion-delay, 0ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.partners-page.partners-motion-enabled .partners-motion-item--left {
+  --partners-motion-x: -24px;
+  --partners-motion-y: 0px;
+}
+
+.partners-page.partners-motion-enabled .partners-motion-item--right {
+  --partners-motion-x: 24px;
+  --partners-motion-y: 0px;
+}
+
+.partners-page.partners-motion-enabled .partners-motion-item--scale {
+  --partners-motion-x: 0px;
+  --partners-motion-y: 10px;
+  --partners-motion-scale: 0.975;
+}
+
+.partners-page.partners-motion-enabled
+  .partners-motion-item.partners-motion-item--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 767px) {
+  .partners-page.partners-motion-enabled .partners-motion-item {
+    --partners-motion-y: 16px;
+  }
+
+  .partners-page.partners-motion-enabled .partners-motion-item--left,
+  .partners-page.partners-motion-enabled .partners-motion-item--right {
+    --partners-motion-x: 0px;
+    --partners-motion-y: 16px;
+  }
+
+  .partners-page.partners-motion-enabled .partners-motion-item--scale {
+    --partners-motion-y: 8px;
+    --partners-motion-scale: 0.985;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-page.partners-motion-enabled .partners-motion-item,
+  .partners-page.partners-motion-enabled
+    .partners-motion-item.partners-motion-item--visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
