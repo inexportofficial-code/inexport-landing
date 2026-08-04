@@ -24,8 +24,8 @@ import { getPublishedArticles } from "@/lib/articles"
 import { createPageMetadata, SITE_URL } from "@/lib/seo"
 
 export const metadata = createPageMetadata({
-  title: "Platform Ekspor Indonesia — Dari Nusantara untuk Dunia",
-  description: "INEXPORT membantu supplier Indonesia membangun kesiapan ekspor, membantu buyer menemukan partner yang relevan, dan mengelola progres deal dalam satu platform.",
+  title: "Platform Ekspor Indonesia untuk Supplier dan Buyer",
+  description: "INEXPORT adalah platform ekspor Indonesia untuk kesiapan bisnis, pencarian buyer, RFQ, negosiasi, dan pemantauan progres ekspor.",
   path: "/",
 })
 
@@ -36,8 +36,17 @@ const jsonLd = [
     name: "INEXPORT",
     url: SITE_URL,
     logo: `${SITE_URL}/inexportlogo.png`,
-    description: "Export enablement platform untuk kesiapan ekspor, B2B sourcing, matchmaking, RFQ, dan koordinasi progres transaksi.",
+    description: "Platform ekspor Indonesia untuk kesiapan bisnis, pencarian buyer, B2B sourcing, RFQ, negosiasi, dokumen, dan pemantauan progres ekspor.",
     slogan: "Dari Nusantara untuk Dunia",
+    knowsAbout: [
+      "kesiapan ekspor",
+      "platform ekspor untuk UMKM",
+      "pencarian buyer luar negeri",
+      "B2B sourcing Indonesia",
+      "RFQ ekspor",
+      "negosiasi ekspor",
+      "progres ekspor",
+    ],
   },
   {
     "@context": "https://schema.org",
@@ -56,6 +65,7 @@ const solutions = [
     title: "Build credible export readiness",
     description: "Siapkan profil bisnis, dokumen, informasi produk, kapasitas, dan pengetahuan ekspor sebelum membuka percakapan dengan buyer.",
     href: "/platform#export-readiness",
+    imageAlt: "Tim UMKM Indonesia menyiapkan produk dan dokumen untuk kesiapan ekspor",
   },
   {
     icon: SearchCheck,
@@ -64,6 +74,7 @@ const solutions = [
     title: "Source with clearer context",
     description: "Temukan produk dan supplier, susun kebutuhan sourcing, buat RFQ, lalu bandingkan kandidat berdasarkan informasi yang lebih terstruktur.",
     href: "/platform#sourcing-matchmaking",
+    imageAlt: "Buyer global meninjau produk supplier Indonesia melalui pertemuan daring",
   },
   {
     icon: Handshake,
@@ -72,6 +83,7 @@ const solutions = [
     title: "Move every deal forward",
     description: "Kelola inquiry, negosiasi, quotation, dokumen, dan milestone ekspor dalam konteks transaksi yang sama.",
     href: "/platform#deal-export-workspace",
+    imageAlt: "Supplier Indonesia dan buyer global menyepakati kerja sama ekspor",
   },
 ]
 
@@ -237,7 +249,7 @@ export default async function HomePage() {
                     <div className="relative aspect-[1.58/1] overflow-hidden border-b border-[#d9d6d2] dark:border-white/12">
                       <Image
                         src={solution.image}
-                        alt=""
+                        alt={solution.imageAlt}
                         fill
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                         sizes="(max-width: 1024px) 100vw, 33vw"

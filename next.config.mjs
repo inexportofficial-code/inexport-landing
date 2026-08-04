@@ -11,6 +11,7 @@ if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
 }
 
 const nextConfig = {
+  poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"], remotePatterns },
   async redirects() {
     return [{ source: "/:path*", has: [{ type: "host", value: "inexport.id" }], destination: "https://www.inexport.id/:path*", permanent: true }]
