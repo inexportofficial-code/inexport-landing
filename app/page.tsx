@@ -24,11 +24,9 @@ import { getPublishedArticles } from "@/lib/articles"
 import { createPageMetadata, SITE_URL } from "@/lib/seo"
 
 export const metadata = createPageMetadata({
-  title: "INEXPORT – Platform Ekspor Indonesia | From Local to Global",
-  description:
-    "INEXPORT membantu supplier Indonesia menyiapkan ekspor, menemukan buyer, mengelola RFQ, negosiasi, dan progres transaksi dalam satu platform.",
+  title: "Platform Ekspor Indonesia untuk Supplier dan Buyer",
+  description: "INEXPORT adalah platform ekspor Indonesia untuk kesiapan bisnis, pencarian buyer, RFQ, negosiasi, dan pemantauan progres ekspor.",
   path: "/",
-  absoluteTitle: true,
 })
 
 const jsonLd = [

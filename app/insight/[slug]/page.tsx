@@ -33,8 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const article = await getArticleBySlug((await params).slug)
   if (!article) {
     return createPageMetadata({
-      title: "Artikel Tidak Ditemukan",
-      description: "Artikel INEXPORT yang Anda cari tidak tersedia.",
+      title: "Artikel tidak ditemukan",
+      description: "Artikel tidak tersedia.",
       path: "/insight",
       noIndex: true,
     })

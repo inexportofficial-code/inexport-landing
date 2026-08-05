@@ -30,9 +30,9 @@ import "./platform-page.css"
 import "./platform-entrance-motion.css"
 
 export const metadata = createPageMetadata({
-  title: "Platform Ekspor Indonesia untuk Supplier & Buyer",
+  title: "Platform INEXPORT | Export Readiness, Sourcing & Deal Ekspor",
   description:
-    "Kelola kesiapan ekspor, buyer requirement, pencarian supplier, RFQ, negosiasi, dokumen, chat, dan progres deal melalui platform INEXPORT.",
+    "Pelajari cara INEXPORT membantu supplier dan buyer melalui kesiapan ekspor, B2B sourcing, RFQ, rekomendasi supplier, negosiasi, dokumen, dan progres ekspor.",
   path: "/platform",
 })
 

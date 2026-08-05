@@ -23,9 +23,9 @@ import "./services-page.css"
 import "./services-entrance-motion.css"
 
 export const metadata = createPageMetadata({
-  title: "Layanan Ekspor untuk UMKM, Supplier & Buyer",
+  title: "Layanan INEXPORT | Review Kesiapan, Dokumen & Sourcing",
   description:
-    "Dapatkan review kesiapan ekspor, konsultasi mentor, review dokumen, curated sourcing, dan pendampingan progres deal melalui INEXPORT.",
+    "Dapatkan dukungan tambahan melalui export readiness review, konsultasi mentor, review dokumen, curated sourcing, dan pendampingan koordinasi deal.",
   path: "/export-services",
 })
 

@@ -9,7 +9,7 @@ import "../contact-page.css"
 
 export const metadata = createPageMetadata({
   title: "Pesan Berhasil Dikirim",
-  description: "Konfirmasi bahwa pesan Anda telah berhasil diterima oleh tim INEXPORT.",
+  description: "Konfirmasi bahwa pesan contact INEXPORT telah berhasil diterima.",
   path: "/contact/success",
   noIndex: true,
 })

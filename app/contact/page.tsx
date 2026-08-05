@@ -23,11 +23,10 @@ import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo"
 import "./contact-page.css"
 
 export const metadata = createPageMetadata({
-  title: "Hubungi INEXPORT – Konsultasi & Bantuan Ekspor",
+  title: "Contact INEXPORT",
   description:
-    "Hubungi INEXPORT untuk konsultasi ekspor, partnership, media, bantuan akun, dan pertanyaan penggunaan platform.",
+    "Hubungi INEXPORT untuk konsultasi ekspor, partnership, media, dan bantuan penggunaan platform.",
   path: "/contact",
-  absoluteTitle: true,
 })
 
 const inquiryFocus = [

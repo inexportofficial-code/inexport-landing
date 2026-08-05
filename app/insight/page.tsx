@@ -16,9 +16,9 @@ import "./insight-page.css"
 import "./insight-entrance-motion.css"
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Insight Ekspor, Buyer & Sourcing B2B",
+  title: "Insight & Berita",
   description:
-    "Baca insight, panduan, dan berita tentang kesiapan ekspor, buyer luar negeri, supplier Indonesia, RFQ, negosiasi, dokumen, dan sourcing B2B.",
+    "Panduan praktis, insight sourcing B2B, pembaruan platform, dan berita dari ekosistem INEXPORT.",
   path: "/insight",
 })
 

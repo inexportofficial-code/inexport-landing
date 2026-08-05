@@ -23,9 +23,9 @@ import "./partners-page.css"
 import "./partners-entrance-motion.css"
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Mitra & Kolaborasi Ekosistem Ekspor",
+  title: "Partners",
   description:
-    "Kenali jaringan mitra INEXPORT dan peluang kolaborasi bersama komunitas bisnis, institusi pendidikan, mentor, praktisi, dan pendukung ekspor.",
+    "Kolaborasi INEXPORT bersama komunitas, institusi pendidikan, mentor, dan pendukung operasional untuk memperkuat kesiapan ekspor.",
   path: "/partners",
 })
 

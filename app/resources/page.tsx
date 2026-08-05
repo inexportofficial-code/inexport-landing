@@ -32,9 +32,9 @@ import "./resources-page.css"
 import "./resources-entrance-motion.css"
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Panduan Ekspor, Academy & Bantuan",
+  title: "Resources Ekspor | Panduan, Academy, Insight, dan Bantuan INEXPORT",
   description:
-    "Temukan panduan ekspor, materi Academy, insight sourcing B2B, FAQ INEXPORT, pusat bantuan, dan jalur konsultasi dalam satu halaman.",
+    "Temukan panduan ekspor, materi Academy, insight sourcing B2B, FAQ, dan bantuan penggunaan platform INEXPORT dalam satu halaman.",
   path: "/resources",
 })
 

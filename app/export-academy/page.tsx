@@ -25,9 +25,9 @@ import "./academy-page.css"
 import "./academy-entrance-motion.css"
 
 export const metadata = createPageMetadata({
-  title: "Export Academy: Kelas dan Mentor Ekspor",
+  title: "INEXPORT Academy | Belajar Ekspor & Konsultasi Mentor",
   description:
-    "Pelajari kesiapan ekspor melalui course, webinar, quiz, resource, progres belajar, dan konsultasi mentor 1-on-1 di INEXPORT Academy.",
+    "Pelajari kesiapan ekspor melalui course, webinar, resource, assessment, dan konsultasi mentor untuk supplier, buyer, serta pelaku usaha Indonesia.",
   path: "/export-academy",
 })
 

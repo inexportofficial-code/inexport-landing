@@ -15,7 +15,7 @@ import "./studio-page.css"
 
 export const metadata: Metadata = createPageMetadata({
   title: "Content Studio",
-  description: "Editorial CMS internal untuk artikel, insight, panduan, dan berita INEXPORT.",
+  description: "Editorial CMS untuk artikel, insight, panduan, dan berita INEXPORT.",
   path: "/studio",
   noIndex: true,
 })
