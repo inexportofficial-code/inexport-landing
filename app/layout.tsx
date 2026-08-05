@@ -6,7 +6,14 @@ import { ThemeProvider } from "next-themes"
 
 import { HomeEntranceMotion } from "@/components/home-entrance-motion"
 import { PageLoader } from "@/components/page-loader"
-import { SITE_NAME, SITE_URL } from "@/lib/seo"
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+} from "@/lib/seo"
 import "./globals.css"
 import "./site-chrome.css"
 import "./shared-platform-widgets.css"
@@ -30,15 +37,22 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "INEXPORT — Dari Nusantara untuk Dunia",
+    default: DEFAULT_TITLE,
     template: "%s | INEXPORT",
   },
-  description:
-    "Platform export enablement yang menghubungkan readiness, sourcing B2B, negosiasi, dokumen, dan progres ekspor.",
+  description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
-  authors: [{ name: "INEXPORT" }],
-  creator: "INEXPORT",
-  publisher: "INEXPORT",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  referrer: "origin-when-cross-origin",
+  alternates: {
+    canonical: `${SITE_URL}/`,
+    languages: {
+      "id-ID": `${SITE_URL}/`,
+      "x-default": `${SITE_URL}/`,
+    },
+  },
   icons: {
     icon: [
       {
@@ -51,22 +65,69 @@ export const metadata: Metadata = {
     apple: "/inexport-apple-icon.png?v=2",
   },
   openGraph: {
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     locale: "id_ID",
     type: "website",
     images: [
       {
-        url: "/opengraph-image",
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "INEXPORT — Dari Nusantara untuk Dunia",
+        alt: `${SITE_NAME} – Platform Ekspor Indonesia | ${SITE_TAGLINE}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/opengraph-image"],
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+}
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: SITE_NAME,
+  alternateName: [
+    `${SITE_NAME} – ${SITE_TAGLINE}`,
+    "Platform Ekspor Indonesia",
+  ],
+  inLanguage: ["id-ID", "en"],
+  publisher: {
+    "@id": `${SITE_URL}/#organization`,
+  },
+}
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  alternateName: `${SITE_NAME} – ${SITE_TAGLINE}`,
+  url: `${SITE_URL}/`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/inexportlogo.png`,
+  },
+  slogan: SITE_TAGLINE,
+  description: DEFAULT_DESCRIPTION,
 }
 
 export default function RootLayout({
@@ -81,6 +142,15 @@ export default function RootLayout({
       className={`${outfit.variable} ${montserrat.variable}`}
     >
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
