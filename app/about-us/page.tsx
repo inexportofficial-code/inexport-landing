@@ -23,10 +23,11 @@ import "./about-page.css"
 import "./about-entrance-motion.css"
 
 export const metadata = createPageMetadata({
-  title: "Tentang INEXPORT | Dari Nusantara untuk Dunia",
+  title: "Tentang INEXPORT – From Local to Global",
   description:
-    "Kenali INEXPORT dan misi membangun jalur ekspor yang lebih jelas melalui kesiapan bisnis, sourcing, edukasi, matchmaking, dan koordinasi deal.",
+    "Kenali misi INEXPORT dalam membantu potensi bisnis Indonesia membangun kesiapan, kepercayaan, koneksi buyer, dan progres ekspor yang lebih terarah.",
   path: "/about-us",
+  absoluteTitle: true,
 })
 
 const jsonLd = [
