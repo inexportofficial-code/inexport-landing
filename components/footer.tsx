@@ -112,7 +112,7 @@ export function Footer() {
             </a>
 
             <a
-              href="https://wa.me/6281387636261"
+              href="https://wa.me/6285110550616"
               target="_blank"
               rel="noopener noreferrer"
               className="site-footer__contact-item"
@@ -122,7 +122,7 @@ export function Footer() {
               </span>
               <span>
                 <small>WhatsApp</small>
-                +62 813-8763-6261
+                +62 851 1055 0616
               </span>
               <ArrowUpRight className="site-footer__contact-arrow h-4 w-4" aria-hidden="true" />
             </a>

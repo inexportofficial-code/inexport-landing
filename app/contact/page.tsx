@@ -58,8 +58,8 @@ const contactItems = [
   {
     icon: Phone,
     label: "WhatsApp",
-    value: "+62 813-8763-6261",
-    href: "https://wa.me/6281387636261",
+    value: "+62 851 1055 0616",
+    href: "https://wa.me/6285110550616",
   },
   {
     icon: MapPin,
