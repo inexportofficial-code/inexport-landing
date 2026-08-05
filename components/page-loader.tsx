@@ -87,11 +87,10 @@ export function PageLoader() {
           />
           <Image
             src="/inexport-logo-white.webp"
-            alt=""
+            alt="Logo INEXPORT versi putih"
             width={360}
             height={112}
             priority
-            aria-hidden="true"
             className="page-loader__logo page-loader__logo--white"
           />
         </div>

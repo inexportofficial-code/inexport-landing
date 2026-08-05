@@ -1,30 +1,33 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react"
+import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react"
+
+import { TikTokIcon } from "@/components/icons/tiktok-icon"
+import { SOCIAL_LINKS } from "@/lib/social-links"
 
 const footerLinks = [
   {
     title: "Solutions",
     links: [
-      { name: "Platform", href: "/platform" },
-      { name: "Export Academy", href: "/export-academy" },
-      { name: "Export Services", href: "/export-services" },
+      { name: "Platform Ekspor", href: "/platform" },
+      { name: "Academy Ekspor", href: "/export-academy" },
+      { name: "Layanan Pendampingan", href: "/export-services" },
     ],
   },
   {
     title: "Company",
     links: [
-      { name: "Insight & Berita", href: "/insight" },
-      { name: "Partners", href: "/partners" },
-      { name: "About INEXPORT", href: "/about-us" },
-      { name: "Contact", href: "/contact" },
+      { name: "Artikel & Panduan", href: "/insight" },
+      { name: "Mitra Ekosistem", href: "/partners" },
+      { name: "Tentang INEXPORT", href: "/about-us" },
+      { name: "Hubungi Tim", href: "/contact" },
     ],
   },
   {
     title: "Support",
     links: [
-      { name: "Resources", href: "/resources" },
-      { name: "Help & Consultation", href: "/contact" },
+      { name: "Pusat Resources", href: "/resources" },
+      { name: "Bantuan & Konsultasi", href: "/contact" },
     ],
   },
 ]
@@ -63,6 +66,21 @@ export function Footer() {
               INEXPORT connects export readiness, B2B sourcing, and deal progress in one focused
               journey for Indonesian suppliers and global buyers.
             </p>
+
+            <div className="site-footer__socials" aria-label="Media sosial resmi INEXPORT">
+              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram INEXPORT">
+                <Instagram className="h-[18px] w-[18px]" />
+                <span>Instagram</span>
+              </a>
+              <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok INEXPORT">
+                <TikTokIcon className="h-[18px] w-[18px]" />
+                <span>TikTok</span>
+              </a>
+              <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn INEXPORT">
+                <Linkedin className="h-[18px] w-[18px]" />
+                <span>LinkedIn</span>
+              </a>
+            </div>
 
             <div className="site-footer__brand-signature" aria-label="INEXPORT journey">
               {["Prepare", "Connect", "Deal", "Export"].map((item, index) => (

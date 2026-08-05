@@ -16,17 +16,20 @@ import { ArticleCard } from "@/components/articles/article-card"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
+import { InstagramFeed } from "@/components/instagram-feed"
 import { HowItWorks } from "@/components/platform/how-it-works"
 import { PlatformPreview } from "@/components/platform/platform-preview"
 import { StructuredData } from "@/components/structured-data"
 import { Button } from "@/components/ui/button"
 import { getPublishedArticles } from "@/lib/articles"
+import { getInstagramMedia } from "@/lib/instagram"
 import { createPageMetadata, SITE_URL } from "@/lib/seo"
+import { SOCIAL_SAME_AS } from "@/lib/social-links"
 
 export const metadata = createPageMetadata({
   title: "INEXPORT – Platform Ekspor Indonesia | From Local to Global",
   description:
-    "INEXPORT membantu supplier Indonesia menyiapkan ekspor, menemukan buyer, mengelola RFQ, negosiasi, dan progres transaksi dalam satu platform.",
+    "INEXPORT membantu supplier siap ekspor, menemukan buyer, mengelola RFQ, negosiasi, dan progres deal dalam satu platform.",
   path: "/",
   absoluteTitle: true,
 })
@@ -40,6 +43,7 @@ const jsonLd = [
     logo: `${SITE_URL}/inexportlogo.png`,
     description: "Platform ekspor Indonesia untuk kesiapan bisnis, pencarian buyer, B2B sourcing, RFQ, negosiasi, dokumen, dan pemantauan progres ekspor.",
     slogan: "Dari Nusantara untuk Dunia",
+    sameAs: SOCIAL_SAME_AS,
     knowsAbout: [
       "kesiapan ekspor",
       "platform ekspor untuk UMKM",
@@ -65,27 +69,30 @@ const solutions = [
     image: "/images/export/02-umkm-persiapan-ekspor.webp",
     eyebrow: "For Indonesian suppliers",
     title: "Build credible export readiness",
-    description: "Siapkan profil bisnis, dokumen, informasi produk, kapasitas, dan pengetahuan ekspor sebelum membuka percakapan dengan buyer.",
+    description: "Persiapan ekspor untuk supplier dan UMKM Indonesia dimulai dari profil bisnis, dokumen ekspor, informasi produk, kapasitas, dan pengetahuan dasar sebelum membuka percakapan dengan buyer.",
     href: "/platform#export-readiness",
     imageAlt: "Tim UMKM Indonesia menyiapkan produk dan dokumen untuk kesiapan ekspor",
+    cta: "Cek kesiapan ekspor",
   },
   {
     icon: SearchCheck,
     image: "/images/export/08-meeting-buyer-global.webp",
     eyebrow: "For global buyers",
     title: "Source with clearer context",
-    description: "Temukan produk dan supplier, susun kebutuhan sourcing, buat RFQ, lalu bandingkan kandidat berdasarkan informasi yang lebih terstruktur.",
+    description: "Buyer, importir, dan distributor dapat menjalankan B2B sourcing produk Indonesia, mencari supplier yang relevan, menyusun kebutuhan, membuat RFQ, dan membandingkan kandidat secara lebih terstruktur.",
     href: "/platform#sourcing-matchmaking",
     imageAlt: "Buyer global meninjau produk supplier Indonesia melalui pertemuan daring",
+    cta: "Jelajahi sourcing buyer",
   },
   {
     icon: Handshake,
     image: "/images/export/18-kesepakatan-buyer-supplier.webp",
     eyebrow: "For both sides",
     title: "Move every deal forward",
-    description: "Kelola inquiry, negosiasi, quotation, dokumen, dan milestone ekspor dalam konteks transaksi yang sama.",
+    description: "Kelola inquiry, RFQ, quotation, negosiasi ekspor, dokumen, produksi, dan progres ekspor dalam konteks transaksi yang sama.",
     href: "/platform#deal-export-workspace",
     imageAlt: "Supplier Indonesia dan buyer global menyepakati kerja sama ekspor",
+    cta: "Kelola progres ekspor",
   },
 ]
 
@@ -106,7 +113,10 @@ const partnerLogos = [
 ]
 
 export default async function HomePage() {
-  const latestArticles = await getPublishedArticles(3)
+  const [latestArticles, instagramPosts] = await Promise.all([
+    getPublishedArticles(3),
+    getInstagramMedia(6),
+  ])
 
   return (
     <div className="home-page min-h-screen overflow-x-clip bg-[#f7f8fb] dark:bg-background">
@@ -131,7 +141,7 @@ export default async function HomePage() {
               </h1>
 
               <p className="home-hero__description">
-                INEXPORT membantu supplier Indonesia membangun kesiapan yang dapat dipercaya, membantu buyer menemukan partner yang relevan, dan menjaga setiap progres deal tetap terhubung dari inquiry hingga ekspor.
+                Sebagai platform ekspor Indonesia, INEXPORT membantu mengubah potensi lokal menjadi peluang ekspor global melalui kesiapan supplier, pencarian buyer yang relevan, RFQ, negosiasi, dan progres deal dalam satu perjalanan yang terhubung.
               </p>
 
               <div className="home-hero__actions">
@@ -273,15 +283,15 @@ export default async function HomePage() {
                         </span>
                       </div>
 
-                      <h3 className="mt-7 text-[1.55rem] font-bold leading-tight tracking-[-0.035em] text-[#313131] dark:text-white sm:text-[1.68rem]">
+                      <p className="solution-card__title mt-7 text-[1.55rem] font-bold leading-tight tracking-[-0.035em] text-[#313131] dark:text-white sm:text-[1.68rem]">
                         {solution.title}
-                      </h3>
+                      </p>
                       <p className="mt-4 text-[0.98rem] font-medium leading-8 text-[#77716c] dark:text-white/55">
                         {solution.description}
                       </p>
 
                       <span className="mt-auto flex items-center justify-between border-t border-[#e3e0dc] pt-5 text-[0.98rem] font-semibold text-[#BC1823] dark:border-white/10">
-                        Pelajari solusi
+                        {solution.cta}
                         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                       </span>
                     </div>
@@ -375,7 +385,7 @@ export default async function HomePage() {
                   <div className="home-sector-mosaic__content">
                     <div>
                       <p>{index === 0 ? "Featured potential" : "Export potential"}</p>
-                      <h3>{sector.name}</h3>
+                      <p className="home-sector-mosaic__title">{sector.name}</p>
                     </div>
                     <span className="home-sector-mosaic__arrow" aria-hidden="true">
                       <ArrowRight className="h-4 w-4" />
@@ -520,6 +530,8 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        <InstagramFeed posts={instagramPosts} />
 
         <div className="home-cta"><CTASection title="Ready to move from local potential to global opportunity?" description="Daftar sebagai supplier atau buyer, lengkapi profil, dan mulai gunakan workspace yang sesuai dengan kebutuhan bisnis Anda." /></div>
       </main>

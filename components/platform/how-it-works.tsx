@@ -48,7 +48,7 @@ export function HowItWorks() {
               )}
             </div>
             <div className="platform-process__copy">
-              <h3>{step.title}</h3>
+              <p className="platform-process__title">{step.title}</p>
               <p>{step.description}</p>
             </div>
           </li>

@@ -110,7 +110,7 @@ export function PlatformPreview() {
             <span className="platform-preview__summary-icon">
               <ActiveIcon className="h-5 w-5" />
             </span>
-            <h3>{active.title}</h3>
+            <p className="platform-preview__title">{active.title}</p>
             <p>{active.description}</p>
           </div>
 
@@ -118,7 +118,7 @@ export function PlatformPreview() {
             {active.metrics.map((metric, index) => (
               <li key={metric}>
                 <span>0{index + 1}</span>
-                <strong>{metric}</strong>
+                <span className="platform-preview__metric-label">{metric}</span>
                 <CheckCircle2 className="h-4 w-4" />
               </li>
             ))}
@@ -130,7 +130,7 @@ export function PlatformPreview() {
             <div className="platform-preview__workspace-head">
               <div>
                 <p>INEXPORT Demo Workspace</p>
-                <strong>{active.label}</strong>
+                <span className="platform-preview__workspace-label">{active.label}</span>
               </div>
               <div aria-hidden="true">
                 <span />
@@ -146,7 +146,7 @@ export function PlatformPreview() {
                 return (
                   <div key={metric} className="platform-preview__progress-row">
                     <span>0{index + 1}</span>
-                    <strong>{metric}</strong>
+                    <span className="platform-preview__metric-label">{metric}</span>
                     <div>
                       <i style={{ width: `${progress}%` }} />
                     </div>

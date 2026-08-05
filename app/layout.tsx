@@ -14,6 +14,7 @@ import {
   SITE_TAGLINE,
   SITE_URL,
 } from "@/lib/seo"
+import { SOCIAL_SAME_AS } from "@/lib/social-links"
 import "./globals.css"
 import "./site-chrome.css"
 import "./shared-platform-widgets.css"
@@ -41,6 +42,19 @@ export const metadata: Metadata = {
     template: "%s | INEXPORT",
   },
   description: DEFAULT_DESCRIPTION,
+  keywords: [
+    "platform ekspor Indonesia",
+    "platform ekspor untuk UMKM",
+    "kesiapan ekspor",
+    "supplier Indonesia",
+    "buyer luar negeri",
+    "B2B sourcing Indonesia",
+    "RFQ ekspor",
+    "negosiasi ekspor",
+    "dokumen ekspor",
+    "progres ekspor",
+  ],
+  category: "business",
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -128,6 +142,21 @@ const organizationJsonLd = {
   },
   slogan: SITE_TAGLINE,
   description: DEFAULT_DESCRIPTION,
+  sameAs: SOCIAL_SAME_AS,
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: "contact@inexport.id",
+      telephone: "+62-851-1055-0616",
+      availableLanguage: ["id", "en"],
+    },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Jakarta",
+    addressCountry: "ID",
+  },
 }
 
 export default function RootLayout({

@@ -768,12 +768,13 @@
   margin-top: 2.7rem;
 }
 
-.platform-process__copy h3 {
+.platform-process__copy h3,
+.platform-process__copy .platform-process__title {
   font-size: 1.15rem;
   line-height: 1.15;
 }
 
-.platform-process__copy p {
+.platform-process__copy p:not(.platform-process__title) {
   margin-top: 0.9rem;
   font-size: 0.9rem;
   line-height: 1.75;
@@ -890,7 +891,8 @@
   box-shadow: 0 14px 30px rgba(188, 24, 35, 0.16);
 }
 
-.platform-preview__summary h3 {
+.platform-preview__summary h3,
+.platform-preview__summary .platform-preview__title {
   max-width: 12ch;
   margin-top: 1.4rem;
   font-size: clamp(2rem, 2.8vw, 2.75rem);
@@ -925,7 +927,9 @@
   letter-spacing: 0.12em;
 }
 
-.platform-preview__summary li strong {
+.platform-preview__summary li strong,
+.platform-preview__summary li .platform-preview__metric-label {
+  letter-spacing: normal;
   color: var(--platform-ink);
   font-size: 0.9rem;
   font-weight: 700;
@@ -968,7 +972,8 @@
   text-transform: uppercase;
 }
 
-.platform-preview__workspace-head strong {
+.platform-preview__workspace-head strong,
+.platform-preview__workspace-head .platform-preview__workspace-label {
   display: block;
   margin-top: 0.35rem;
   color: var(--platform-ink);
@@ -1011,7 +1016,9 @@
   letter-spacing: 0.12em;
 }
 
-.platform-preview__progress-row strong {
+.platform-preview__progress-row strong,
+.platform-preview__progress-row .platform-preview__metric-label {
+  letter-spacing: normal;
   color: var(--platform-ink);
   font-size: 0.9rem;
   font-weight: 700;

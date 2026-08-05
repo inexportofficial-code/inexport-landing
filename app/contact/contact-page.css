@@ -1247,3 +1247,88 @@
     animation: none !important;
   }
 }
+
+/* Official social channels */
+.contact-socials {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  gap: 2rem;
+  align-items: center;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--contact-line);
+  border-bottom: 1px solid var(--contact-line);
+  padding-block: 1.35rem;
+}
+
+.contact-socials > div > span {
+  color: var(--contact-red);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.contact-socials > div > p {
+  max-width: 520px;
+  margin: 0.4rem 0 0;
+  color: var(--contact-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.contact-socials nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--contact-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--contact-paper);
+}
+
+.contact-socials nav a {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  color: var(--contact-ink);
+  font-size: 0.82rem;
+  font-weight: 750;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.contact-socials nav a + a {
+  border-left: 1px solid var(--contact-line);
+}
+
+.contact-socials nav a > svg:first-child {
+  color: var(--contact-red);
+}
+
+.contact-socials nav a > svg:last-child {
+  margin-left: auto;
+  color: var(--contact-muted);
+}
+
+.contact-socials nav a:hover {
+  color: var(--contact-red);
+  background: color-mix(in srgb, var(--contact-red) 5%, transparent);
+}
+
+@media (max-width: 820px) {
+  .contact-socials {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-socials nav {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-socials nav a + a {
+    border-top: 1px solid var(--contact-line);
+    border-left: 0;
+  }
+}

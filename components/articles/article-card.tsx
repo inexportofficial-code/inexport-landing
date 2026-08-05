@@ -18,7 +18,7 @@ export function ArticleCard({ article, variant = "standard" }: { article: Articl
       </div>
       <div className="article-card__body">
         <div className="article-card__date"><CalendarDays className="h-4 w-4" />{formatArticleDate(article.published_at)}</div>
-        <h2>{article.title}</h2>
+        <h3>{article.title}</h3>
         <p className="article-card__excerpt">{article.excerpt}</p>
         <div className="article-card__footer"><span>{article.author}</span><Link href={`/insight/${article.slug}`} aria-label={`Baca ${article.title}`}>Baca <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link></div>
       </div>

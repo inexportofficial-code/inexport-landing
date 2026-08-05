@@ -5,7 +5,7 @@ export const SITE_NAME = "INEXPORT"
 export const SITE_TAGLINE = "From Local to Global"
 export const DEFAULT_TITLE = `${SITE_NAME} – Platform Ekspor Indonesia | ${SITE_TAGLINE}`
 export const DEFAULT_DESCRIPTION =
-  "INEXPORT membantu supplier Indonesia menyiapkan ekspor, menemukan buyer, mengelola RFQ, negosiasi, dan progres transaksi dalam satu platform."
+  "INEXPORT membantu supplier siap ekspor, menemukan buyer, mengelola RFQ, negosiasi, dan progres deal dalam satu platform."
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph-image`
 
 type PageMetadataInput = {

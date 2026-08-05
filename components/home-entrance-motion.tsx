@@ -322,6 +322,29 @@ function discoverGroups(page: HTMLElement): MotionGroup[] {
     }
   }
 
+  // Instagram feed: heading, profile link, and individual posts.
+  const instagramSection = asElement(page.querySelector(".home-instagram"))
+  if (instagramSection) {
+    const heading = asElement(instagramSection.querySelector(".home-instagram__heading"))
+    const headingGroup = createGroup(heading)
+    if (headingGroup && heading) {
+      addItem(headingGroup, asElement(heading.querySelector(".home-instagram__eyebrow")), "left", 0, 600)
+      addItem(headingGroup, asElement(heading.querySelector("h2")), "up", 70, 760)
+      addItem(headingGroup, asElement(heading.querySelector(".home-instagram__intro")), "right", 140, 680)
+      groups.push(headingGroup)
+    }
+
+    const feed = asElement(instagramSection.querySelector(".home-instagram__grid, .home-instagram__fallback"))
+    const feedGroup = createGroup(feed)
+    if (feedGroup && feed) {
+      const items = feed.matches(".home-instagram__fallback")
+        ? [feed]
+        : Array.from(feed.children).filter((child): child is HTMLElement => child instanceof HTMLElement)
+      addItems(feedGroup, items, { startDelay: 0, stagger: 75, duration: 680 })
+      groups.push(feedGroup)
+    }
+  }
+
   // Final CTA: copy, journey steps, and both actions.
   const finalCta = asElement(page.querySelector(".home-cta .site-cta"))
   const ctaGroup = createGroup(finalCta)

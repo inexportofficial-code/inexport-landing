@@ -13,6 +13,7 @@ import {
 import { notFound } from "next/navigation"
 
 import { ArticleBody } from "@/components/articles/article-body"
+import { ArticleShare } from "@/components/articles/article-share"
 import { ArticleDetailMotion } from "@/components/articles/article-detail-motion"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
@@ -156,6 +157,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                     <strong>{readingTime} menit</strong>
                   </div>
                 </div>
+
+                <ArticleShare
+                  title={article.title}
+                  url={`${SITE_URL}/insight/${article.slug}`}
+                />
 
                 {headings.length ? (
                   <nav className="article-detail-toc" aria-label="Daftar isi artikel">

@@ -7,6 +7,8 @@ import {
   ExternalLink,
   Handshake,
   Headphones,
+  Instagram,
+  Linkedin,
   Mail,
   MapPin,
   MessageSquareText,
@@ -15,10 +17,12 @@ import {
 } from "lucide-react"
 
 import { ContactForm } from "@/components/contact-form"
+import { TikTokIcon } from "@/components/icons/tiktok-icon"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { StructuredData } from "@/components/structured-data"
 import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo"
+import { SOCIAL_LINKS } from "@/lib/social-links"
 
 import "./contact-page.css"
 
@@ -252,6 +256,30 @@ export default function ContactPage() {
                   </div>
                 )
               })}
+            </div>
+
+            <div className="contact-socials" aria-label="Media sosial resmi INEXPORT">
+              <div>
+                <span>Follow INEXPORT</span>
+                <p>Ikuti update program, edukasi ekspor, kolaborasi, dan aktivitas terbaru kami.</p>
+              </div>
+              <nav>
+                <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer">
+                  <Instagram className="h-5 w-5" />
+                  <span>Instagram</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+                <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer">
+                  <TikTokIcon className="h-5 w-5" />
+                  <span>TikTok</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+                <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                  <Linkedin className="h-5 w-5" />
+                  <span>LinkedIn</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              </nav>
             </div>
           </div>
         </section>
