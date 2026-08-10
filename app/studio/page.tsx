@@ -5,9 +5,11 @@ import { cookies } from "next/headers"
 import { ArrowLeft, ShieldCheck } from "lucide-react"
 
 import { ArticleStudio } from "@/components/studio/article-studio"
+import { CampaignStudio } from "@/components/studio/campaign-studio"
 import { LoginForm } from "@/components/studio/login-form"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { getAllArticlesForStudio, isCmsDatabaseConfigured } from "@/lib/articles"
+import { getCampaigns } from "@/lib/campaigns"
 import { CMS_COOKIE_NAME, isCmsAuthConfigured, verifyCmsSession } from "@/lib/cms-auth"
 import { createPageMetadata } from "@/lib/seo"
 
@@ -20,9 +22,10 @@ export const metadata: Metadata = createPageMetadata({
   noIndex: true,
 })
 
-export default async function StudioPage() {
+export default async function StudioPage({ searchParams }: { searchParams: Promise<{ module?: string }> }) {
   const loggedIn = verifyCmsSession((await cookies()).get(CMS_COOKIE_NAME)?.value)
-  const articles = loggedIn ? await getAllArticlesForStudio() : []
+  const activeModule = (await searchParams).module === "campaigns" ? "campaigns" : "articles"
+  const [articles, campaigns] = loggedIn ? await Promise.all([getAllArticlesForStudio(), getCampaigns()]) : [[], []]
 
   return (
     <div className="studio-page">
@@ -45,11 +48,18 @@ export default async function StudioPage() {
         <section className="studio-page__intro">
           <span>INEXPORT CMS · Content Operations</span>
           <h1>Content Studio</h1>
-          <p>Buat artikel yang terstruktur, SEO-friendly, kaya media, dan siap dipublikasikan tanpa mengubah kode website.</p>
+          <p>Kelola artikel dan promosi website dari satu workspace privat.</p>
         </section>
 
         {loggedIn ? (
-          <ArticleStudio initialArticles={articles} databaseConfigured={isCmsDatabaseConfigured()} />
+          <>
+            <nav className="studio-module-nav" aria-label="Modul Content Studio">
+              <Link href="/studio" className={activeModule === "articles" ? "is-active" : ""}>Artikel</Link>
+              <Link href="/studio?module=campaigns" className={activeModule === "campaigns" ? "is-active" : ""}>Website Campaign</Link>
+              <span title="Akan ditambahkan pada update berikutnya">Media Library · segera</span>
+            </nav>
+            {activeModule === "campaigns" ? <CampaignStudio initialCampaigns={campaigns} /> : <ArticleStudio initialArticles={articles} databaseConfigured={isCmsDatabaseConfigured()} />}
+          </>
         ) : (
           <LoginForm configured={isCmsAuthConfigured()} />
         )}

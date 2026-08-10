@@ -8,7 +8,6 @@ export const runtime = "nodejs"
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"])
-const BUCKET = "cms-media"
 
 function storageHeaders(contentType: string) {
   const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -42,6 +41,8 @@ export async function POST(request: Request) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "")
   const formData = await request.formData().catch(() => null)
   const file = formData?.get("file")
+  const scope = formData?.get("scope") === "campaign" ? "campaign" : "article"
+  const bucket = scope === "campaign" ? "cms-campaign-assets" : "cms-media"
 
   if (!supabaseUrl || !storageHeaders("application/octet-stream")) {
     return NextResponse.json({ message: "Supabase Storage belum dikonfigurasi." }, { status: 503 })
@@ -51,8 +52,8 @@ export async function POST(request: Request) {
   if (file.size > MAX_FILE_SIZE) return NextResponse.json({ message: "Ukuran gambar maksimal 5 MB." }, { status: 400 })
 
   const now = new Date()
-  const path = `articles/${now.getUTCFullYear()}/${String(now.getUTCMonth() + 1).padStart(2, "0")}/${safeFileName(file.name)}`
-  const response = await fetch(`${supabaseUrl}/storage/v1/object/${BUCKET}/${path}`, {
+  const path = `${scope}s/${now.getUTCFullYear()}/${String(now.getUTCMonth() + 1).padStart(2, "0")}/${safeFileName(file.name)}`
+  const response = await fetch(`${supabaseUrl}/storage/v1/object/${bucket}/${path}`, {
     method: "POST",
     headers: storageHeaders(file.type)!,
     body: Buffer.from(await file.arrayBuffer()),
@@ -66,7 +67,7 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     path,
-    url: `${supabaseUrl}/storage/v1/object/public/${BUCKET}/${path}`,
+    url: `${supabaseUrl}/storage/v1/object/public/${bucket}/${path}`,
     name: file.name,
     size: file.size,
     type: file.type,

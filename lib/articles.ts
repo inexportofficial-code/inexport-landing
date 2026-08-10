@@ -198,7 +198,10 @@ async function queryArticles(query: string): Promise<Article[] | null> {
   if (!isCmsDatabaseConfigured()) return null
   try {
     const response = await fetch(`${supabaseUrl}/rest/v1/cms_articles?${query}`, { headers: headers(), next: { revalidate: 300 } })
-    if (!response.ok) return null
+    if (!response.ok) {
+      console.error("[CMS] Supabase article query failed", response.status, await response.text())
+      return null
+    }
     return ((await response.json()) as RawArticle[]).map(hydrateArticle)
   } catch {
     return null
@@ -208,23 +211,28 @@ async function queryArticles(query: string): Promise<Article[] | null> {
 export async function getPublishedArticles(limit?: number): Promise<Article[]> {
   const limitQuery = limit ? `&limit=${limit}` : ""
   const remote = await queryArticles(`select=*&status=eq.published&order=published_at.desc.nullslast${limitQuery}`)
-  return remote ?? seedArticles.filter((article) => article.status === "published").slice(0, limit)
+  if (remote) return remote
+  console.error("[CMS] Published articles unavailable; returning an empty list instead of demo content.")
+  return []
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   const remote = await queryArticles(`select=*&slug=eq.${encodeURIComponent(slug)}&status=eq.published&limit=1`)
   if (remote) return remote[0] ?? null
-  return seedArticles.find((article) => article.slug === slug && article.status === "published") ?? null
+  return null
 }
 
 export async function getAllArticlesForStudio(): Promise<Article[]> {
-  if (!isCmsDatabaseConfigured()) return seedArticles
+  if (!isCmsDatabaseConfigured()) return []
   try {
     const response = await fetch(`${supabaseUrl}/rest/v1/cms_articles?select=*&order=updated_at.desc`, { headers: headers(), cache: "no-store" })
-    if (!response.ok) return seedArticles
+    if (!response.ok) {
+      console.error("[CMS] Studio article query failed", response.status, await response.text())
+      return []
+    }
     return ((await response.json()) as RawArticle[]).map(hydrateArticle)
   } catch {
-    return seedArticles
+    return []
   }
 }
 

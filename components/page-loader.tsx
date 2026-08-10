@@ -21,7 +21,6 @@ export function PageLoader() {
 
     let exitTimer: number | undefined
     let hideTimer: number | undefined
-    let maximumWaitTimer: number | undefined
     let hasStartedExit = false
 
     const startExit = () => {
@@ -39,11 +38,15 @@ export function PageLoader() {
           () => {
             setPhase("hidden")
             root.classList.remove("is-page-loading")
+            root.dataset.pageLoaderComplete = "true"
+            window.dispatchEvent(new Event("inexport:page-loader-complete"))
           },
           reducedMotion ? 120 : EXIT_DURATION_MS,
         )
       }, remaining)
     }
+
+    const maximumWaitTimer = window.setTimeout(startExit, MAXIMUM_WAIT_MS)
 
     if (document.readyState === "complete") {
       startExit()
@@ -51,13 +54,11 @@ export function PageLoader() {
       window.addEventListener("load", startExit, { once: true })
     }
 
-    maximumWaitTimer = window.setTimeout(startExit, MAXIMUM_WAIT_MS)
-
     return () => {
       window.removeEventListener("load", startExit)
       if (exitTimer) window.clearTimeout(exitTimer)
       if (hideTimer) window.clearTimeout(hideTimer)
-      if (maximumWaitTimer) window.clearTimeout(maximumWaitTimer)
+      window.clearTimeout(maximumWaitTimer)
       root.classList.remove("is-page-loading")
     }
   }, [])

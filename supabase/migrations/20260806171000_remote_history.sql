@@ -1,0 +1,1 @@
+-- Applied previously in production; retained locally to align migration history.

@@ -5,6 +5,7 @@ import Script from "next/script"
 import { ThemeProvider } from "next-themes"
 
 import { HomeEntranceMotion } from "@/components/home-entrance-motion"
+import { CampaignPopup } from "@/components/campaign-popup"
 import { PageLoader } from "@/components/page-loader"
 import {
   DEFAULT_DESCRIPTION,
@@ -20,6 +21,7 @@ import "./site-chrome.css"
 import "./shared-platform-widgets.css"
 import "./page-loader.css"
 import "./home-entrance-motion.css"
+import "./campaign-popup.css"
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -189,6 +191,7 @@ export default function RootLayout({
           <PageLoader />
           <HomeEntranceMotion />
           {children}
+          <CampaignPopup />
           {process.env.NODE_ENV === "production" ? <Analytics /> : null}
         </ThemeProvider>
 

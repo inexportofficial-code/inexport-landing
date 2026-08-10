@@ -12,7 +12,11 @@ Content Studio tersedia di `/studio`. Konten yang berstatus `published` otomatis
 
 Secret/service-role key hanya boleh disimpan sebagai environment variable server-side. Jangan menambahkan prefix `NEXT_PUBLIC_`, menaruh nilainya di source code, atau mengirimkannya lewat chat.
 
-Tanpa konfigurasi database, website tetap menampilkan tiga artikel contoh yang tersimpan di kode. Content Studio akan berada dalam mode preview dan tidak menulis data.
+Tanpa konfigurasi database, website menampilkan state kosong dan Content Studio tidak menulis data. Error Supabase dicatat di server log agar masalah koneksi tidak tersamarkan sebagai konten demo.
+
+## Website Campaign
+
+Migration yang sama membuat tabel `cms_popup_campaigns`, tabel event anonim `cms_popup_events`, dan bucket publik `cms-campaign-assets`. Pengelolaan campaign tersedia di `/studio?module=campaigns`; semua operasi tulis tetap melewati server route yang memverifikasi session Studio.
 
 ## Alur editor
 
