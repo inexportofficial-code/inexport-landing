@@ -43,6 +43,9 @@ secrets: never `NEXT_PUBLIC_`.
 - Node 24 build verified (matches Vercel). Lint currently fails with 2 `react-hooks/set-state-in-effect`
   errors (`components/header.tsx`, `components/studio/rich-text-editor.tsx`): deferred tech debt.
 - Communicate with the CTO in Bahasa Indonesia; production deploys need CTO approval.
+- Not in scope of the app's Platform Access Transformation (Requirement 1/2): no changes needed here unless CTA
+  targets change. CTO decisions: `app.inexport/docs/product/DECISION_LOG.md`.
+- This repo has no `staging` branch, so its docs PR targets `main` (D-13).
 
 ## Cross-repo
 
