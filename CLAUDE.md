@@ -35,6 +35,15 @@ secrets: never `NEXT_PUBLIC_`.
   `app.inexport` production, contrary to `CMS_SETUP.md`'s advice to isolate it. Don't run
   `supabase db push` from this repo without CTO approval; coordinate with `inexport-backend-supabase`.
 
+## Governance (CTO decisions, 2026-12-12)
+
+- Keep the CMS infrastructure unchanged for now. Risks and a future migration plan are in
+  `app.inexport/docs/product/PLATFORM_ACCESS_TRANSFORMATION.md` §2.5.
+- Don't create a website staging environment for now. Duplicate Vercel project cleanup is deferred.
+- Node 24 build verified (matches Vercel). Lint currently fails with 2 `react-hooks/set-state-in-effect`
+  errors (`components/header.tsx`, `components/studio/rich-text-editor.tsx`): deferred tech debt.
+- Communicate with the CTO in Bahasa Indonesia; production deploys need CTO approval.
+
 ## Cross-repo
 
 - CTAs link to `https://app.inexport.id` (main app).
